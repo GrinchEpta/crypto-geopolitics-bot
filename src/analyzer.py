@@ -1,0 +1,341 @@
+"""AI-powered news filtering, Russian summarization, and crypto impact scoring (with keyword fallback)."""
+
+from __future__ import annotations
+
+import json
+import logging
+import re
+from dataclasses import dataclass, field
+from typing import Dict, List, Optional
+
+from src.config import Settings
+from src.fetcher import NewsItem
+
+logger = logging.getLogger(__name__)
+
+
+@dataclass
+class AnalyzedNews:
+    id: str
+    category: str  # "geopolitics" | "macro" | "crypto"
+    importance: int  # 1..10
+    sentiment: str  # "bullish" | "bearish" | "neutral" | "volatile"
+    title_ru: str
+    summary_ru: str
+    crypto_impact_ru: str
+    source: str
+    url: str
+
+
+@dataclass
+class DigestResult:
+    market_mood_ru: str = ""
+    items: List[AnalyzedNews] = field(default_factory=list)
+    used_ai: bool = True
+    fallback_reason: str = ""
+
+
+SYSTEM_PROMPT = """Ты — старший аналитик крипторынка и макроэкономики/геополитики.
+Твоя задача — из списка свежих заголовков отобрать ТОЛЬКО действительно важные новости, которые могут повлиять на криптовалютный рынок (BTC, ETH, альткоины, стейблкоины, ликвидность) или являются крупными геополитическими/макроэкономическими событиями.
+
+ЧТО ОТБИРАТЬ (importance 6-10):
+1. Геополитика: обострение/деэскалация войн и конфликтов, крупные санкции, торговые пошлины/тарифы (США, Китай, ЕС), энергетические/нефтяные шоки (ОПЕК+), кризисы суверенных долгов, переломные заявления глав государств.
+2. Макроэкономика: решения и заявления ФРС (Fed), ЕЦБ, Банка Японии, данные по инфляции (CPI/PPI), ВВП, безработице, доходностям облигаций США, ликвидности доллара (DXY).
+3. Крипторынок: спотовые ETF (крупные притоки/оттоки, одобрения), регуляция (SEC, CFTC, MiCA, законы), взломы/эксплойты (>$10M), проблемы крупных бирж/стейблкоинов (depeg), крупные институциональные покупки/продажи, критические обновления сетей.
+
+ЧТО ИГНОРИРОВАТЬ (не включать в ответ):
+- Кликбейт и пустые прогнозы цены ("Аналитик предсказал BTC по $500k", "3 альткоина для покупки").
+- Рекламу мелких мемкоинов/пресейлов, NFT-дропы, обучающие статьи.
+- Локальные новости без влияния на мировые рынки.
+- Дубли одного и того же события (если 3 источника пишут об одном — выбери 1 лучший).
+
+ТРЕБОВАНИЯ К ОТВЕТУ:
+- Верни СТРОГО валидный JSON без лишнего текста.
+- Все текстовые поля пиши на живом, грамотном русском языке, кратко и по делу.
+- Используй ТОЛЬКО точные `id` из входного списка.
+- Если действительно важных новостей (importance >= min_importance) нет — верни пустой массив `items: []`.
+
+Схема JSON:
+{
+  "market_mood_ru": "1 короткое предложение об общем новостном фоне (или пустая строка, если новостей нет)",
+  "items": [
+    {
+      "id": "точный_id_из_входного_списка",
+      "category": "geopolitics | macro | crypto",
+      "importance": 8,
+      "sentiment": "bullish | bearish | neutral | volatile",
+      "title_ru": "Краткий понятный заголовок на русском (до 110 символов)",
+      "summary_ru": "Суть новости в 1-2 коротких предложениях на русском.",
+      "crypto_impact_ru": "Короткое объяснение (1 предложение), как и почему это может повлиять на крипторынок."
+    }
+  ]
+}
+"""
+
+# Ключевые слова для резервного фильтра (если нет ключа Gemini или исчерпан лимит)
+HIGH_IMPACT_KEYWORDS: Dict[str, tuple[int, str]] = {
+    # Крипта и регуляторы
+    "bitcoin": (3, "crypto"),
+    "btc": (3, "crypto"),
+    "ethereum": (2, "crypto"),
+    "sec ": (3, "crypto"),
+    "cftc": (3, "crypto"),
+    "etf": (3, "crypto"),
+    "stablecoin": (3, "crypto"),
+    "usdt": (3, "crypto"),
+    "tether": (3, "crypto"),
+    "binance": (3, "crypto"),
+    "coinbase": (2, "crypto"),
+    "blackrock": (3, "crypto"),
+    "hack": (3, "crypto"),
+    "exploit": (3, "crypto"),
+    "depeg": (4, "crypto"),
+    "bankruptcy": (4, "crypto"),
+    "liquidation": (3, "crypto"),
+    # Макроэкономика
+    "federal reserve": (4, "macro"),
+    "fed ": (3, "macro"),
+    "powell": (4, "macro"),
+    "interest rate": (4, "macro"),
+    "rate cut": (4, "macro"),
+    "rate hike": (4, "macro"),
+    "inflation": (3, "macro"),
+    "cpi": (4, "macro"),
+    "recession": (4, "macro"),
+    "treasury": (3, "macro"),
+    "dollar": (2, "macro"),
+    "ecb": (3, "macro"),
+    # Геополитика
+    "sanctions": (4, "geopolitics"),
+    "tariff": (4, "geopolitics"),
+    "tariffs": (4, "geopolitics"),
+    "trade war": (4, "geopolitics"),
+    "missile": (3, "geopolitics"),
+    "airstrike": (3, "geopolitics"),
+    "ceasefire": (4, "geopolitics"),
+    "invasion": (4, "geopolitics"),
+    "nuclear": (4, "geopolitics"),
+    "opec": (3, "geopolitics"),
+    "oil ": (2, "geopolitics"),
+    "nato": (3, "geopolitics"),
+    "china": (2, "geopolitics"),
+    "iran": (3, "geopolitics"),
+    "israel": (3, "geopolitics"),
+    "ukraine": (3, "geopolitics"),
+    "russia": (3, "geopolitics"),
+    "taiwan": (4, "geopolitics"),
+    "trump": (2, "geopolitics"),
+}
+
+NOISE_PATTERNS = re.compile(
+    r"(price prediction|could hit|top \d+ altcoins|presale|memecoin|best crypto to buy|"
+    r"sponsored|giveaway|airdrop guide|how to buy)",
+    re.IGNORECASE,
+)
+
+
+def _extract_json_object(text: str) -> dict:
+    """Safely extract JSON object from model output."""
+    cleaned = text.strip()
+    if cleaned.startswith("```"):
+        cleaned = re.sub(r"^```(?:json)?\s*", "", cleaned)
+        cleaned = re.sub(r"\s*```$", "", cleaned)
+    try:
+        return json.loads(cleaned)
+    except json.JSONDecodeError:
+        match = re.search(r"\{.*\}", cleaned, re.DOTALL)
+        if not match:
+            raise
+        return json.loads(match.group(0))
+
+
+def _build_user_payload(candidates: List[NewsItem], settings: Settings) -> str:
+    compact = [
+        {
+            "id": item.id,
+            "source": item.source,
+            "cat_hint": item.category,
+            "title": item.title,
+            "summary": item.summary[:220],
+            "engagement": item.engagement,
+        }
+        for item in candidates
+    ]
+    return (
+        f"Параметры: min_importance={settings.min_importance}, "
+        f"max_items={settings.max_news_per_digest}.\n"
+        f"Список свежих новостей ({len(compact)} шт.):\n"
+        f"{json.dumps(compact, ensure_ascii=False)}"
+    )
+
+
+def _parse_ai_response(
+    raw_text: str,
+    candidates_by_id: Dict[str, NewsItem],
+    settings: Settings,
+) -> DigestResult:
+    data = _extract_json_object(raw_text)
+    mood = str(data.get("market_mood_ru", "") or "").strip()
+    raw_items = data.get("items") or []
+
+    analyzed: List[AnalyzedNews] = []
+    seen_ids: set[str] = set()
+
+    for entry in raw_items:
+        if not isinstance(entry, dict):
+            continue
+        item_id = str(entry.get("id", "")).strip()
+        original = candidates_by_id.get(item_id)
+        if not original or item_id in seen_ids:
+            continue
+
+        try:
+            importance = int(entry.get("importance", 0))
+        except (TypeError, ValueError):
+            importance = 0
+        if importance < settings.min_importance:
+            continue
+
+        category = str(entry.get("category", original.category)).strip().lower()
+        if category not in {"geopolitics", "macro", "crypto"}:
+            category = original.category if original.category in {"geopolitics", "macro", "crypto"} else "crypto"
+
+        sentiment = str(entry.get("sentiment", "neutral")).strip().lower()
+        if sentiment not in {"bullish", "bearish", "neutral", "volatile"}:
+            sentiment = "neutral"
+
+        title_ru = str(entry.get("title_ru") or original.title).strip()
+        summary_ru = str(entry.get("summary_ru") or "").strip()
+        impact_ru = str(entry.get("crypto_impact_ru") or "").strip()
+
+        seen_ids.add(item_id)
+        analyzed.append(
+            AnalyzedNews(
+                id=item_id,
+                category=category,
+                importance=min(10, max(1, importance)),
+                sentiment=sentiment,
+                title_ru=title_ru,
+                summary_ru=summary_ru,
+                crypto_impact_ru=impact_ru,
+                source=original.source,
+                url=original.url,
+            )
+        )
+
+    analyzed.sort(key=lambda x: x.importance, reverse=True)
+    return DigestResult(
+        market_mood_ru=mood,
+        items=analyzed[: settings.max_news_per_digest],
+        used_ai=True,
+    )
+
+
+def fallback_keyword_filter(
+    candidates: List[NewsItem],
+    settings: Settings,
+    reason: str = "",
+) -> DigestResult:
+    """Deterministic keyword-based fallback if Gemini API is unavailable."""
+    scored: List[tuple[int, str, NewsItem]] = []
+    for item in candidates:
+        haystack = f"{item.title} {item.summary}".lower()
+        if NOISE_PATTERNS.search(haystack):
+            continue
+
+        score = 0
+        matched_cat: Optional[str] = None
+        for kw, (weight, kw_cat) in HIGH_IMPACT_KEYWORDS.items():
+            if kw in haystack:
+                score += weight
+                if matched_cat is None:
+                    matched_cat = kw_cat
+
+        if item.priority == 1:
+            score += 1
+        if item.engagement >= 150:
+            score += 2
+
+        if score >= max(4, settings.min_importance - 1):
+            cat = matched_cat or (
+                item.category if item.category in {"geopolitics", "macro", "crypto"} else "crypto"
+            )
+            importance = min(10, max(settings.min_importance, score))
+            scored.append((importance, cat, item))
+
+    scored.sort(key=lambda x: (x[0], x[2].published_at.timestamp()), reverse=True)
+
+    result_items = [
+        AnalyzedNews(
+            id=item.id,
+            category=cat,
+            importance=imp,
+            sentiment="neutral",
+            title_ru=item.title,
+            summary_ru=item.summary[:220] if item.summary else "",
+            crypto_impact_ru="Отобрано по ключевым словам (AI-анализ временно недоступен).",
+            source=item.source,
+            url=item.url,
+        )
+        for imp, cat, item in scored[: settings.max_news_per_digest]
+    ]
+    return DigestResult(
+        market_mood_ru="",
+        items=result_items,
+        used_ai=False,
+        fallback_reason=reason,
+    )
+
+
+def analyze_news(candidates: List[NewsItem], settings: Settings) -> DigestResult:
+    """Analyze news batch using Gemini API, falling back to keywords on failure."""
+    if not candidates:
+        return DigestResult(items=[], used_ai=bool(settings.gemini_api_key))
+
+    shortlist = candidates[: settings.max_candidates_for_ai]
+    candidates_by_id = {item.id: item for item in shortlist}
+
+    if not settings.gemini_api_key:
+        logger.warning("GEMINI_API_KEY not set — using keyword fallback filter.")
+        return fallback_keyword_filter(shortlist, settings, reason="GEMINI_API_KEY не задан")
+
+    try:
+        from google import genai
+        from google.genai import types
+    except ImportError as exc:
+        logger.error("google-genai package missing: %s", exc)
+        return fallback_keyword_filter(shortlist, settings, reason="Не установлен пакет google-genai")
+
+    client = genai.Client(api_key=settings.gemini_api_key)
+    user_payload = _build_user_payload(shortlist, settings)
+
+    models_to_try: List[str] = []
+    for m in (settings.gemini_model, "gemini-2.5-flash", "gemini-2.0-flash"):
+        if m and m not in models_to_try:
+            models_to_try.append(m)
+
+    last_error = ""
+    for model_name in models_to_try:
+        try:
+            logger.info("Sending %d candidates to Gemini (%s)...", len(shortlist), model_name)
+            response = client.models.generate_content(
+                model=model_name,
+                contents=user_payload,
+                config=types.GenerateContentConfig(
+                    system_instruction=SYSTEM_PROMPT,
+                    temperature=0.2,
+                    response_mime_type="application/json",
+                ),
+            )
+            raw_text = response.text or ""
+            if not raw_text.strip():
+                raise ValueError("Empty response from Gemini")
+            digest = _parse_ai_response(raw_text, candidates_by_id, settings)
+            logger.info("Gemini (%s) selected %d important items.", model_name, len(digest.items))
+            return digest
+        except Exception as exc:
+            last_error = f"{model_name}: {exc}"
+            logger.warning("Gemini request failed (%s): %s", model_name, exc)
+
+    logger.error("All Gemini models failed (%s). Falling back to keyword filter.", last_error)
+    return fallback_keyword_filter(shortlist, settings, reason=last_error)

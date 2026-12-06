@@ -1,0 +1,72 @@
+name: Crypto & Geopolitics News Bot
+
+on:
+  schedule:
+    # Запуск каждые 30 минут (UTC)
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Тестовый прогон (только вывод в логи, без отправки в Telegram)'
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+concurrency:
+  group: crypto-geopolitics-news-bot
+  cancel-in-progress: false
+
+jobs:
+  run-bot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Fetch, analyze and send news digest
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          TELEGRAM_TOPIC_ID: ${{ secrets.TELEGRAM_TOPIC_ID || vars.TELEGRAM_TOPIC_ID }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-2.5-flash' }}
+          CRYPTOPANIC_API_KEY: ${{ secrets.CRYPTOPANIC_API_KEY }}
+          EXTRA_RSS_FEEDS: ${{ secrets.EXTRA_RSS_FEEDS || vars.EXTRA_RSS_FEEDS }}
+          MIN_IMPORTANCE: ${{ vars.MIN_IMPORTANCE || '6' }}
+          MAX_NEWS_PER_DIGEST: ${{ vars.MAX_NEWS_PER_DIGEST || '7' }}
+          MAX_NEWS_AGE_HOURS: ${{ vars.MAX_NEWS_AGE_HOURS || '3' }}
+          TIMEZONE_OFFSET: ${{ vars.TIMEZONE_OFFSET || '5' }}
+        run: |
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            python -m src.main --dry-run
+          else
+            python -m src.main
+          fi
+
+      - name: Save seen news state
+        if: ${{ inputs.dry_run != true }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if ! git diff --quiet data/seen_news.json; then
+            git add data/seen_news.json
+            git commit -m "chore: update seen news state [skip ci]"
+            git pull --rebase origin "${{ github.ref_name }}"
+            git push origin "HEAD:${{ github.ref_name }}"
+          else
+            echo "No changes to seen_news.json"
+          fi
