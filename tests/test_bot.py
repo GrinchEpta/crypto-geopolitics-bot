@@ -182,6 +182,7 @@ class TestNewsBot(unittest.TestCase):
         self.assertEqual(digest.items[0].id, good.id)
 
     def test_format_digest_escapes_html_and_splits_long_messages(self) -> None:
+        pub_utc = datetime(2026, 12, 6, 14, 15, tzinfo=timezone.utc)
         items = [
             AnalyzedNews(
                 id=f"id_{i}",
@@ -193,6 +194,7 @@ class TestNewsBot(unittest.TestCase):
                 crypto_impact_ru="Ожидается повышенная волатильность BTC > $100k.",
                 source="Reuters & Bloomberg",
                 url=f"https://example.com/news/{i}?a=1&b=2",
+                published_at=pub_utc,
             )
             for i in range(10)
         ]
@@ -208,6 +210,8 @@ class TestNewsBot(unittest.TestCase):
             self.assertNotIn("<script>", msg)
             self.assertIn("&lt;script&gt;", msg)
         self.assertIn("UTC+5", messages[0])
+        # 14:15 UTC -> 19:15 UTC+5
+        self.assertIn("🕒 06.12 19:15", messages[0])
 
 
 if __name__ == "__main__":

@@ -38,7 +38,18 @@ def _safe_url(url: str) -> str:
     return ""
 
 
-def _format_item_block(item: AnalyzedNews) -> str:
+def _format_published_time(published_at: datetime | None, timezone_offset: int) -> str:
+    if published_at is None:
+        return ""
+    dt = published_at
+    if dt.tzinfo is None:
+        dt = dt.replace(tzinfo=timezone.utc)
+    tz = timezone(timedelta(hours=timezone_offset))
+    local_dt = dt.astimezone(tz)
+    return local_dt.strftime("%d.%m %H:%M")
+
+
+def _format_item_block(item: AnalyzedNews, timezone_offset: int = 5) -> str:
     cat_icon, cat_label = CATEGORY_BADGES.get(item.category, ("📰", "НОВОСТИ"))
     sentiment_label = SENTIMENT_BADGES.get(item.sentiment, "⚖️ Нейтральный")
     fire = "🔥 " if item.importance >= 8 else ""
@@ -48,8 +59,10 @@ def _format_item_block(item: AnalyzedNews) -> str:
     impact = html.escape(item.crypto_impact_ru)
     source = html.escape(item.source)
     url = _safe_url(item.url)
+    pub_time = _format_published_time(item.published_at, timezone_offset)
+    time_suffix = f"  •  🕒 {pub_time}" if pub_time else ""
 
-    lines = [f"{fire}{cat_icon} <b>[{cat_label}] {title}</b>"]
+    lines = [f"{fire}{cat_icon} <b>[{cat_label}] {title}</b>{time_suffix}"]
     if summary:
         lines.append(summary)
     if impact:
@@ -65,7 +78,7 @@ def _format_item_block(item: AnalyzedNews) -> str:
     return "\n".join(lines)
 
 
-def format_digest_messages(digest: DigestResult, timezone_offset: int = 3) -> List[str]:
+def format_digest_messages(digest: DigestResult, timezone_offset: int = 5) -> List[str]:
     """Build one or more Telegram HTML messages within the 4096-character limit."""
     if not digest.items:
         return []
@@ -85,7 +98,7 @@ def format_digest_messages(digest: DigestResult, timezone_offset: int = 3) -> Li
         header_lines.append("\n⚠️ <i>Режим без AI-перевода (фильтр по ключевым словам)</i>")
 
     header = "\n".join(header_lines)
-    blocks = [_format_item_block(item) for item in digest.items]
+    blocks = [_format_item_block(item, timezone_offset=timezone_offset) for item in digest.items]
 
     messages: List[str] = []
     current = header

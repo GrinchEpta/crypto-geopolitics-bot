@@ -6,6 +6,7 @@ import json
 import logging
 import re
 from dataclasses import dataclass, field
+from datetime import datetime
 from typing import Dict, List, Optional
 
 from src.config import Settings
@@ -25,6 +26,7 @@ class AnalyzedNews:
     crypto_impact_ru: str
     source: str
     url: str
+    published_at: Optional[datetime] = None
 
 
 @dataclass
@@ -220,6 +222,7 @@ def _parse_ai_response(
                 crypto_impact_ru=impact_ru,
                 source=original.source,
                 url=original.url,
+                published_at=original.published_at,
             )
         )
 
@@ -276,6 +279,7 @@ def fallback_keyword_filter(
             crypto_impact_ru="Отобрано по ключевым словам (AI-анализ временно недоступен).",
             source=item.source,
             url=item.url,
+            published_at=item.published_at,
         )
         for imp, cat, item in scored[: settings.max_news_per_digest]
     ]
