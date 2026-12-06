@@ -18,7 +18,7 @@ from src.analyzer import (
 from src.config import Settings
 from src.fetcher import NewsItem, clean_text, deduplicate_batch
 from src.storage import SeenStorage, is_similar_title, make_item_id, normalize_url, title_tokens
-from src.telegram_sender import TELEGRAM_MAX_LEN, format_digest_messages
+from src.telegram_sender import TELEGRAM_MAX_LEN, _visible_len, format_digest_messages
 
 
 def _sample_settings() -> Settings:
@@ -218,7 +218,7 @@ class TestNewsBot(unittest.TestCase):
         messages = format_digest_messages(digest, timezone_offset=5)
         self.assertGreaterEqual(len(messages), 2)
         for msg in messages:
-            self.assertLessEqual(len(msg), TELEGRAM_MAX_LEN)
+            self.assertLessEqual(_visible_len(msg), TELEGRAM_MAX_LEN)
             self.assertNotIn("<script>", msg)
             self.assertIn("&lt;script&gt;", msg)
         self.assertIn("UTC+5", messages[0])

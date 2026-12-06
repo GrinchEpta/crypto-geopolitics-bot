@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import html
 import logging
+import re
 import time
 from datetime import datetime, timedelta, timezone
 from typing import List
@@ -16,6 +17,12 @@ from src.config import Settings
 logger = logging.getLogger(__name__)
 
 TELEGRAM_MAX_LEN = 4000
+_HTML_TAG_RE = re.compile(r"<[^>]+>")
+
+
+def _visible_len(html_text: str) -> int:
+    """Telegram counts the 4096-char limit on visible text after HTML entity parsing."""
+    return len(html.unescape(_HTML_TAG_RE.sub("", html_text)))
 
 CATEGORY_BADGES = {
     "geopolitics": ("🌍", "ГЕОПОЛИТИКА"),
@@ -123,7 +130,7 @@ def format_digest_messages(digest: DigestResult, timezone_offset: int = 5) -> Li
 
     for block in blocks:
         candidate = f"{current}\n\n{block}"
-        if len(candidate) <= TELEGRAM_MAX_LEN:
+        if _visible_len(candidate) <= TELEGRAM_MAX_LEN:
             current = candidate
         else:
             messages.append(current)
