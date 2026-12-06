@@ -168,7 +168,7 @@ def load_settings() -> Settings:
         telegram_chat_id=os.getenv("TELEGRAM_CHAT_ID", "").strip(),
         telegram_topic_id=_parse_optional_int(os.getenv("TELEGRAM_TOPIC_ID")),
         gemini_api_key=os.getenv("GEMINI_API_KEY", "").strip(),
-        gemini_model=os.getenv("GEMINI_MODEL", "gemini-2.5-flash").strip() or "gemini-2.5-flash",
+        gemini_model=os.getenv("GEMINI_MODEL", "gemini-3.5-flash").strip() or "gemini-3.5-flash",
         cryptopanic_api_key=os.getenv("CRYPTOPANIC_API_KEY", "").strip(),
         extra_rss_feeds=_parse_extra_feeds(os.getenv("EXTRA_RSS_FEEDS")),
         min_importance=max(1, min(10, _parse_int(os.getenv("MIN_IMPORTANCE"), 6))),

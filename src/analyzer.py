@@ -287,6 +287,50 @@ def fallback_keyword_filter(
     )
 
 
+def _call_gemini_rest(
+    api_key: str,
+    model_name: str,
+    user_payload: str,
+    timeout: int = 45,
+) -> str:
+    """Call Gemini Developer API directly via HTTPS REST (works with AIza... and AQ... keys)."""
+    import requests
+
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_name}:generateContent"
+    body = {
+        "system_instruction": {"parts": [{"text": SYSTEM_PROMPT}]},
+        "contents": [{"role": "user", "parts": [{"text": user_payload}]}],
+        "generationConfig": {
+            "temperature": 0.2,
+            "responseMimeType": "application/json",
+        },
+    }
+    resp = requests.post(
+        url,
+        params={"key": api_key},
+        json=body,
+        timeout=timeout,
+    )
+    if resp.status_code != 200:
+        raise RuntimeError(f"HTTP {resp.status_code}: {resp.text[:300]}")
+
+    payload = resp.json()
+    candidates = payload.get("candidates") or []
+    if not candidates:
+        raise ValueError(f"No candidates in Gemini response: {str(payload)[:250]}")
+
+    parts = (candidates[0].get("content") or {}).get("parts") or []
+    text_chunks = [
+        p["text"]
+        for p in parts
+        if isinstance(p, dict) and "text" in p and not p.get("thought")
+    ]
+    raw_text = "".join(text_chunks).strip()
+    if not raw_text:
+        raise ValueError("Empty text in Gemini response")
+    return raw_text
+
+
 def analyze_news(candidates: List[NewsItem], settings: Settings) -> DigestResult:
     """Analyze news batch using Gemini API, falling back to keywords on failure."""
     if not candidates:
@@ -299,18 +343,15 @@ def analyze_news(candidates: List[NewsItem], settings: Settings) -> DigestResult
         logger.warning("GEMINI_API_KEY not set — using keyword fallback filter.")
         return fallback_keyword_filter(shortlist, settings, reason="GEMINI_API_KEY не задан")
 
-    try:
-        from google import genai
-        from google.genai import types
-    except ImportError as exc:
-        logger.error("google-genai package missing: %s", exc)
-        return fallback_keyword_filter(shortlist, settings, reason="Не установлен пакет google-genai")
-
-    client = genai.Client(api_key=settings.gemini_api_key)
     user_payload = _build_user_payload(shortlist, settings)
 
     models_to_try: List[str] = []
-    for m in (settings.gemini_model, "gemini-2.5-flash", "gemini-2.0-flash"):
+    for m in (
+        settings.gemini_model,
+        "gemini-3.5-flash",
+        "gemini-3.5-flash-lite",
+        "gemini-flash-latest",
+    ):
         if m and m not in models_to_try:
             models_to_try.append(m)
 
@@ -318,18 +359,11 @@ def analyze_news(candidates: List[NewsItem], settings: Settings) -> DigestResult
     for model_name in models_to_try:
         try:
             logger.info("Sending %d candidates to Gemini (%s)...", len(shortlist), model_name)
-            response = client.models.generate_content(
-                model=model_name,
-                contents=user_payload,
-                config=types.GenerateContentConfig(
-                    system_instruction=SYSTEM_PROMPT,
-                    temperature=0.2,
-                    response_mime_type="application/json",
-                ),
+            raw_text = _call_gemini_rest(
+                api_key=settings.gemini_api_key,
+                model_name=model_name,
+                user_payload=user_payload,
             )
-            raw_text = response.text or ""
-            if not raw_text.strip():
-                raise ValueError("Empty response from Gemini")
             digest = _parse_ai_response(raw_text, candidates_by_id, settings)
             logger.info("Gemini (%s) selected %d important items.", model_name, len(digest.items))
             return digest
