@@ -16,9 +16,16 @@ logger = logging.getLogger(__name__)
 
 
 @dataclass
+class CoinImpact:
+    coin: str  # Например: "BTC", "SOL", "DOGE", "PEPE", "Мемкоины"
+    direction: str  # "positive" | "negative" | "mixed"
+    reason_ru: str = ""
+
+
+@dataclass
 class AnalyzedNews:
     id: str
-    category: str  # "geopolitics" | "macro" | "crypto"
+    category: str  # "geopolitics" | "macro" | "crypto" | "memecoins"
     importance: int  # 1..10
     sentiment: str  # "bullish" | "bearish" | "neutral" | "volatile"
     title_ru: str
@@ -27,6 +34,7 @@ class AnalyzedNews:
     source: str
     url: str
     published_at: Optional[datetime] = None
+    coin_impacts: List[CoinImpact] = field(default_factory=list)
 
 
 @dataclass
@@ -37,24 +45,27 @@ class DigestResult:
     fallback_reason: str = ""
 
 
-SYSTEM_PROMPT = """Ты — старший аналитик крипторынка и макроэкономики/геополитики.
-Твоя задача — из списка свежих заголовков отобрать ТОЛЬКО действительно важные новости, которые могут повлиять на криптовалютный рынок (BTC, ETH, альткоины, стейблкоины, ликвидность) или являются крупными геополитическими/макроэкономическими событиями.
+SYSTEM_PROMPT = """Ты — старший аналитик крипторынка (включая альткоины и мемкоины), макроэкономики и геополитики.
+Твоя задача — из списка свежих заголовков отобрать ТОЛЬКО действительно важные новости, которые могут повлиять на криптовалютный рынок: как на крупные монеты (BTC, ETH, SOL, XRP, BNB, TON), так и на альткоины и мемкоины (DOGE, SHIB, PEPE, WIF, BONK, FLOKI, TRUMP, PENGU, AI/DeFi-токены и др.).
 
 ЧТО ОТБИРАТЬ (importance 6-10):
 1. Геополитика: обострение/деэскалация войн и конфликтов, крупные санкции, торговые пошлины/тарифы (США, Китай, ЕС), энергетические/нефтяные шоки (ОПЕК+), кризисы суверенных долгов, переломные заявления глав государств.
 2. Макроэкономика: решения и заявления ФРС (Fed), ЕЦБ, Банка Японии, данные по инфляции (CPI/PPI), ВВП, безработице, доходностям облигаций США, ликвидности доллара (DXY).
-3. Крипторынок: спотовые ETF (крупные притоки/оттоки, одобрения), регуляция (SEC, CFTC, MiCA, законы), взломы/эксплойты (>$10M), проблемы крупных бирж/стейблкоинов (depeg), крупные институциональные покупки/продажи, критические обновления сетей.
+3. Крипторынок (крупная капитализация): спотовые ETF (притоки/оттоки, заявки, одобрения), регуляция (SEC, CFTC, MiCA, законы), взломы/эксплойты, проблемы бирж/стейблкоинов (depeg), институциональные покупки/продажи, обновления сетей.
+4. Мемкоины и альткоины (category: "memecoins"): листинги и делистинги на крупных биржах (Binance, Coinbase, Upbit, OKX, Bybit, Robinhood), крупные покупки/продажи китов, сжигания (burn) и крупные разлоки токенов (unlocks), громкие заявления Илона Маска / Трампа / Виталика / CZ, взрывной рост объёмов и громкие инфоповоды по мемкоинам (DOGE, SHIB, PEPE, BONK, WIF, FLOKI, Solana/Base/TON-мемкоины) и средне/малокапитализационным альтам.
 
 ЧТО ИГНОРИРОВАТЬ (не включать в ответ):
-- Кликбейт и пустые прогнозы цены ("Аналитик предсказал BTC по $500k", "3 альткоина для покупки").
-- Рекламу мелких мемкоинов/пресейлов, NFT-дропы, обучающие статьи.
-- Локальные новости без влияния на мировые рынки.
+- Явный спам и рекламу скам-пресейлов ("Топ-3 пресейла, которые дадут 1000x").
+- Пустые гадания без новостей ("Аналитик предсказал цену на 2030 год").
+- Локальные новости без влияния на мировые или крипторынки.
 - Дубли одного и того же события (если 3 источника пишут об одном — выбери 1 лучший).
 
 ТРЕБОВАНИЯ К ОТВЕТУ:
 - Верни СТРОГО валидный JSON без лишнего текста.
 - Все текстовые поля пиши на живом, грамотном русском языке, кратко и по делу.
 - Используй ТОЛЬКО точные `id` из входного списка.
+- Для КАЖДОЙ отобранной новости ОБЯЗАТЕЛЬНО заполни массив `coin_impacts` (от 1 до 4 элементов): укажи конкретные тикеры монет (например, `BTC`, `ETH`, `SOL`, `DOGE`, `PEPE`, `XRP`, `SHIB`, `WIF`, `BONK`, `TON`, или сектор вроде `Мемкоины (Solana)` / `Альткоины`), направление влияния (`positive` — положительно, `negative` — отрицательно; используй `mixed` только если эффект явно двоякий) и сверхкороткую причину (3-7 слов).
+- Старайся балансировать дайджест: если есть важные новости и по геополитике/BTC, и по мемкоинам/альтам — включай оба типа.
 - Если действительно важных новостей (importance >= min_importance) нет — верни пустой массив `items: []`.
 
 Схема JSON:
@@ -63,12 +74,19 @@ SYSTEM_PROMPT = """Ты — старший аналитик крипторынк
   "items": [
     {
       "id": "точный_id_из_входного_списка",
-      "category": "geopolitics | macro | crypto",
+      "category": "geopolitics | macro | crypto | memecoins",
       "importance": 8,
       "sentiment": "bullish | bearish | neutral | volatile",
       "title_ru": "Краткий понятный заголовок на русском (до 110 символов)",
       "summary_ru": "Суть новости в 1-2 коротких предложениях на русском.",
-      "crypto_impact_ru": "Короткое объяснение (1 предложение), как и почему это может повлиять на крипторынок."
+      "crypto_impact_ru": "Короткое объяснение (1 предложение), как и почему это влияет на крипторынок.",
+      "coin_impacts": [
+        {
+          "coin": "BTC",
+          "direction": "positive | negative | mixed",
+          "reason_ru": "короткая причина (3-7 слов)"
+        }
+      ]
     }
   ]
 }
@@ -94,6 +112,25 @@ HIGH_IMPACT_KEYWORDS: Dict[str, tuple[int, str]] = {
     "depeg": (4, "crypto"),
     "bankruptcy": (4, "crypto"),
     "liquidation": (3, "crypto"),
+    # Мемкоины и альткоины
+    "memecoin": (3, "memecoins"),
+    "meme coin": (3, "memecoins"),
+    "dogecoin": (3, "memecoins"),
+    "doge": (3, "memecoins"),
+    "shiba inu": (3, "memecoins"),
+    "shib": (3, "memecoins"),
+    "pepe": (3, "memecoins"),
+    "bonk": (3, "memecoins"),
+    "dogwifhat": (3, "memecoins"),
+    "wif ": (3, "memecoins"),
+    "floki": (3, "memecoins"),
+    "solana": (3, "memecoins"),
+    "xrp": (3, "crypto"),
+    "toncoin": (3, "memecoins"),
+    "listing": (3, "memecoins"),
+    "delisting": (4, "memecoins"),
+    "token unlock": (3, "memecoins"),
+    "elon musk": (3, "memecoins"),
     # Макроэкономика
     "federal reserve": (4, "macro"),
     "fed ": (3, "macro"),
@@ -130,10 +167,36 @@ HIGH_IMPACT_KEYWORDS: Dict[str, tuple[int, str]] = {
 }
 
 NOISE_PATTERNS = re.compile(
-    r"(price prediction|could hit|top \d+ altcoins|presale|memecoin|best crypto to buy|"
+    r"(price prediction|could hit|top \d+ (?:altcoins|memecoins)|presale|best crypto to buy|"
     r"sponsored|giveaway|airdrop guide|how to buy)",
     re.IGNORECASE,
 )
+
+COIN_DETECT_RULES: List[tuple[str, str]] = [
+    ("bitcoin", "BTC"),
+    ("btc", "BTC"),
+    ("ethereum", "ETH"),
+    ("eth ", "ETH"),
+    ("solana", "SOL"),
+    ("sol ", "SOL"),
+    ("xrp", "XRP"),
+    ("dogecoin", "DOGE"),
+    ("doge", "DOGE"),
+    ("shiba", "SHIB"),
+    ("shib", "SHIB"),
+    ("pepe", "PEPE"),
+    ("bonk", "BONK"),
+    ("dogwifhat", "WIF"),
+    ("floki", "FLOKI"),
+    ("toncoin", "TON"),
+    ("memecoin", "Мемкоины"),
+    ("meme coin", "Мемкоины"),
+    ("usdt", "USDT"),
+    ("tether", "USDT"),
+]
+
+POSITIVE_WORDS = ("approve", "approval", "listing", "launch", "rate cut", "ceasefire", "surge", "rally", "inflow", "burn", "partnership", "adopt")
+NEGATIVE_WORDS = ("hack", "exploit", "sanction", "tariff", "rate hike", "lawsuit", "delist", "depeg", "bankruptcy", "crash", "outflow", "war", "missile", "airstrike", "inflation")
 
 
 def _extract_json_object(text: str) -> dict:
@@ -199,8 +262,12 @@ def _parse_ai_response(
             continue
 
         category = str(entry.get("category", original.category)).strip().lower()
-        if category not in {"geopolitics", "macro", "crypto"}:
-            category = original.category if original.category in {"geopolitics", "macro", "crypto"} else "crypto"
+        if category not in {"geopolitics", "macro", "crypto", "memecoins"}:
+            category = (
+                original.category
+                if original.category in {"geopolitics", "macro", "crypto", "memecoins"}
+                else "crypto"
+            )
 
         sentiment = str(entry.get("sentiment", "neutral")).strip().lower()
         if sentiment not in {"bullish", "bearish", "neutral", "volatile"}:
@@ -209,6 +276,36 @@ def _parse_ai_response(
         title_ru = str(entry.get("title_ru") or original.title).strip()
         summary_ru = str(entry.get("summary_ru") or "").strip()
         impact_ru = str(entry.get("crypto_impact_ru") or "").strip()
+
+        raw_coin_impacts = entry.get("coin_impacts") or []
+        coin_impacts: List[CoinImpact] = []
+        if isinstance(raw_coin_impacts, list):
+            for ci in raw_coin_impacts[:4]:
+                if not isinstance(ci, dict):
+                    continue
+                coin = str(ci.get("coin", "")).strip()
+                if not coin:
+                    continue
+                direction = str(ci.get("direction", "mixed")).strip().lower()
+                if direction not in {"positive", "negative", "mixed"}:
+                    if sentiment == "bullish":
+                        direction = "positive"
+                    elif sentiment == "bearish":
+                        direction = "negative"
+                    else:
+                        direction = "mixed"
+                reason_ru = str(ci.get("reason_ru", "")).strip()
+                coin_impacts.append(
+                    CoinImpact(coin=coin[:40], direction=direction, reason_ru=reason_ru[:120])
+                )
+
+        if not coin_impacts:
+            fallback_dir = (
+                "positive" if sentiment == "bullish"
+                else "negative" if sentiment == "bearish"
+                else "mixed"
+            )
+            coin_impacts.append(CoinImpact(coin="BTC / Крипторынок", direction=fallback_dir))
 
         seen_ids.add(item_id)
         analyzed.append(
@@ -223,6 +320,7 @@ def _parse_ai_response(
                 source=original.source,
                 url=original.url,
                 published_at=original.published_at,
+                coin_impacts=coin_impacts,
             )
         )
 
@@ -234,13 +332,39 @@ def _parse_ai_response(
     )
 
 
+def _infer_fallback_coin_impacts(haystack: str, category: str) -> tuple[str, List[CoinImpact]]:
+    pos = sum(1 for w in POSITIVE_WORDS if w in haystack)
+    neg = sum(1 for w in NEGATIVE_WORDS if w in haystack)
+    if pos > neg:
+        direction, sentiment = "positive", "bullish"
+    elif neg > pos:
+        direction, sentiment = "negative", "bearish"
+    else:
+        direction, sentiment = "mixed", "volatile"
+
+    detected: List[str] = []
+    for kw, ticker in COIN_DETECT_RULES:
+        if kw in haystack and ticker not in detected:
+            detected.append(ticker)
+        if len(detected) >= 3:
+            break
+
+    if not detected:
+        if category == "memecoins":
+            detected = ["Мемкоины / Альткоины"]
+        else:
+            detected = ["BTC", "Альткоины и мемкоины"]
+
+    return sentiment, [CoinImpact(coin=c, direction=direction) for c in detected]
+
+
 def fallback_keyword_filter(
     candidates: List[NewsItem],
     settings: Settings,
     reason: str = "",
 ) -> DigestResult:
     """Deterministic keyword-based fallback if Gemini API is unavailable."""
-    scored: List[tuple[int, str, NewsItem]] = []
+    scored: List[tuple[int, str, str, NewsItem]] = []
     for item in candidates:
         haystack = f"{item.title} {item.summary}".lower()
         if NOISE_PATTERNS.search(haystack):
@@ -261,28 +385,33 @@ def fallback_keyword_filter(
 
         if score >= max(4, settings.min_importance - 1):
             cat = matched_cat or (
-                item.category if item.category in {"geopolitics", "macro", "crypto"} else "crypto"
+                item.category
+                if item.category in {"geopolitics", "macro", "crypto", "memecoins"}
+                else "crypto"
             )
             importance = min(10, max(settings.min_importance, score))
-            scored.append((importance, cat, item))
+            scored.append((importance, cat, haystack, item))
 
-    scored.sort(key=lambda x: (x[0], x[2].published_at.timestamp()), reverse=True)
+    scored.sort(key=lambda x: (x[0], x[3].published_at.timestamp()), reverse=True)
 
-    result_items = [
-        AnalyzedNews(
-            id=item.id,
-            category=cat,
-            importance=imp,
-            sentiment="neutral",
-            title_ru=item.title,
-            summary_ru=item.summary[:220] if item.summary else "",
-            crypto_impact_ru="Отобрано по ключевым словам (AI-анализ временно недоступен).",
-            source=item.source,
-            url=item.url,
-            published_at=item.published_at,
+    result_items: List[AnalyzedNews] = []
+    for imp, cat, haystack, item in scored[: settings.max_news_per_digest]:
+        sentiment, coin_impacts = _infer_fallback_coin_impacts(haystack, cat)
+        result_items.append(
+            AnalyzedNews(
+                id=item.id,
+                category=cat,
+                importance=imp,
+                sentiment=sentiment,
+                title_ru=item.title,
+                summary_ru=item.summary[:220] if item.summary else "",
+                crypto_impact_ru="Отобрано по ключевым словам (AI-анализ временно недоступен).",
+                source=item.source,
+                url=item.url,
+                published_at=item.published_at,
+                coin_impacts=coin_impacts,
+            )
         )
-        for imp, cat, item in scored[: settings.max_news_per_digest]
-    ]
     return DigestResult(
         market_mood_ru="",
         items=result_items,

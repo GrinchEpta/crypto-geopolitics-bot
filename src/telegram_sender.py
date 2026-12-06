@@ -21,13 +21,20 @@ CATEGORY_BADGES = {
     "geopolitics": ("🌍", "ГЕОПОЛИТИКА"),
     "macro": ("🏛", "МАКРО"),
     "crypto": ("🪙", "КРИПТА"),
+    "memecoins": ("🐸", "МЕМКОИНЫ / АЛЬТЫ"),
 }
 
 SENTIMENT_BADGES = {
-    "bullish": "📈 Бычий",
-    "bearish": "📉 Медвежий",
-    "volatile": "⚡ Волатильность",
-    "neutral": "⚖️ Нейтральный",
+    "bullish": "📈 Положительно",
+    "bearish": "📉 Отрицательно",
+    "volatile": "⚡ Волатильно",
+    "neutral": "⚖️ Нейтрально",
+}
+
+COIN_DIRECTION_BADGES = {
+    "positive": "🟢 Положительно",
+    "negative": "🔴 Отрицательно",
+    "mixed": "🟡 Волатильно",
 }
 
 
@@ -74,6 +81,17 @@ def _format_item_block(item: AnalyzedNews, timezone_offset: int = 5) -> str:
         lines.append(f'🔗 <a href="{url}">{source}</a>  •  Важность: {item.importance}/10')
     else:
         lines.append(f"🔗 {source}  •  Важность: {item.importance}/10")
+
+    if item.coin_impacts:
+        lines.append("🎯 <b>Влияние на монеты:</b>")
+        for ci in item.coin_impacts:
+            coin_name = html.escape(ci.coin)
+            dir_badge = COIN_DIRECTION_BADGES.get(ci.direction, "🟡 Волатильно")
+            if ci.reason_ru:
+                reason = html.escape(ci.reason_ru)
+                lines.append(f"  • <b>{coin_name}</b> — {dir_badge} ({reason})")
+            else:
+                lines.append(f"  • <b>{coin_name}</b> — {dir_badge}")
 
     return "\n".join(lines)
 

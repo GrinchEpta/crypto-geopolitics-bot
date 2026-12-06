@@ -39,13 +39,15 @@ class FeedSource:
 
 # Основные RSS-источники (работают бесплатно и без API-ключей)
 DEFAULT_RSS_SOURCES: List[FeedSource] = [
-    # --- Крипторынок ---
+    # --- Крипторынок, альткоины и мемкоины ---
     FeedSource("CoinDesk", "https://www.coindesk.com/arc/outboundfeeds/rss/", "crypto", priority=1),
     FeedSource("Cointelegraph", "https://cointelegraph.com/rss", "crypto", priority=1),
     FeedSource("The Block", "https://www.theblock.co/rss.xml", "crypto", priority=1),
     FeedSource("Decrypt", "https://decrypt.co/feed", "crypto", priority=2),
     FeedSource("CryptoSlate", "https://cryptoslate.com/feed/", "crypto", priority=2),
     FeedSource("Watcher.Guru", "https://watcher.guru/news/feed", "crypto", priority=1),
+    FeedSource("BeInCrypto", "https://beincrypto.com/feed/", "memecoins", priority=2),
+    FeedSource("U.Today", "https://u.today/rss", "memecoins", priority=2),
     # --- Геополитика и мировая экономика ---
     FeedSource("BBC World", "https://feeds.bbci.co.uk/news/world/rss.xml", "geopolitics", priority=1),
     FeedSource("Al Jazeera", "https://www.aljazeera.com/xml/rss/all.xml", "geopolitics", priority=2),
@@ -82,10 +84,20 @@ DEFAULT_RSS_SOURCES: List[FeedSource] = [
         "Google News: Crypto Catalysts",
         (
             "https://news.google.com/rss/search?"
-            "q=(Bitcoin+OR+Ethereum+OR+crypto+OR+SEC+OR+%22crypto+ETF%22+OR+stablecoin+OR+Binance+OR+Coinbase)"
+            "q=(Bitcoin+OR+Ethereum+OR+Solana+OR+XRP+OR+crypto+OR+SEC+OR+%22crypto+ETF%22+OR+stablecoin+OR+Binance+OR+Coinbase)"
             "+when:6h&hl=en-US&gl=US&ceid=US:en"
         ),
         "crypto",
+        priority=1,
+    ),
+    FeedSource(
+        "Google News: Memecoins & Altcoins",
+        (
+            "https://news.google.com/rss/search?"
+            "q=(memecoin+OR+%22meme+coin%22+OR+Dogecoin+OR+DOGE+OR+PEPE+OR+SHIB+OR+BONK+OR+WIF+OR+FLOKI+OR+%22Binance+listing%22+OR+%22Coinbase+listing%22+OR+altcoin)"
+            "+when:6h&hl=en-US&gl=US&ceid=US:en"
+        ),
+        "memecoins",
         priority=1,
     ),
 ]
@@ -94,6 +106,8 @@ DEFAULT_RSS_SOURCES: List[FeedSource] = [
 REDDIT_SUBREDDITS: List[tuple[str, str]] = [
     ("CryptoCurrency", "crypto"),
     ("Bitcoin", "crypto"),
+    ("solana", "memecoins"),
+    ("memecoins", "memecoins"),
     ("geopolitics", "geopolitics"),
     ("worldnews", "geopolitics"),
     ("Economics", "macro"),
@@ -114,7 +128,7 @@ class Settings:
     max_news_age_hours: float
     timezone_offset: int
     request_timeout: int = 12
-    max_candidates_for_ai: int = 45
+    max_candidates_for_ai: int = 60
     seen_retention_days: int = 7
 
 

@@ -10,6 +10,7 @@ from pathlib import Path
 
 from src.analyzer import (
     AnalyzedNews,
+    CoinImpact,
     DigestResult,
     _parse_ai_response,
     fallback_keyword_filter,
@@ -132,6 +133,10 @@ class TestNewsBot(unittest.TestCase):
                         "title_ru": "ФРС намекнула на снижение ставки",
                         "summary_ru": "Руководство ФРС допустило смягчение ДКП при замедлении инфляции.",
                         "crypto_impact_ru": "Рост ликвидности традиционно поддерживает BTC и альткоины.",
+                        "coin_impacts": [
+                            {"coin": "BTC", "direction": "positive", "reason_ru": "приток ликвидности"},
+                            {"coin": "DOGE / Мемкоины", "direction": "positive", "reason_ru": "рост аппетита к риску"},
+                        ],
                     },
                     {
                         "id": n2.id,
@@ -161,6 +166,9 @@ class TestNewsBot(unittest.TestCase):
         self.assertEqual(len(digest.items), 1)
         self.assertEqual(digest.items[0].url, "https://reuters.com/fed-rate")
         self.assertEqual(digest.items[0].importance, 9)
+        self.assertEqual(len(digest.items[0].coin_impacts), 2)
+        self.assertEqual(digest.items[0].coin_impacts[1].coin, "DOGE / Мемкоины")
+        self.assertEqual(digest.items[0].coin_impacts[1].direction, "positive")
 
     def test_fallback_keyword_filter_drops_noise_and_keeps_catalysts(self) -> None:
         settings = _sample_settings()
@@ -195,6 +203,10 @@ class TestNewsBot(unittest.TestCase):
                 source="Reuters & Bloomberg",
                 url=f"https://example.com/news/{i}?a=1&b=2",
                 published_at=pub_utc,
+                coin_impacts=[
+                    CoinImpact(coin="BTC", direction="negative", reason_ru="уход от риска"),
+                    CoinImpact(coin="PEPE", direction="positive", reason_ru="листинг на бирже"),
+                ],
             )
             for i in range(10)
         ]
@@ -212,6 +224,9 @@ class TestNewsBot(unittest.TestCase):
         self.assertIn("UTC+5", messages[0])
         # 14:15 UTC -> 19:15 UTC+5
         self.assertIn("🕒 06.12 19:15", messages[0])
+        self.assertIn("🎯 <b>Влияние на монеты:</b>", messages[0])
+        self.assertIn("🔴 Отрицательно", messages[0])
+        self.assertIn("🟢 Положительно", messages[0])
 
 
 if __name__ == "__main__":
