@@ -24,18 +24,11 @@ def _visible_len(html_text: str) -> int:
     """Telegram counts the 4096-char limit on visible text after HTML entity parsing."""
     return len(html.unescape(_HTML_TAG_RE.sub("", html_text)))
 
-CATEGORY_BADGES = {
-    "geopolitics": ("🌍", "ГЕОПОЛИТИКА"),
-    "macro": ("🏛", "МАКРО"),
-    "crypto": ("🪙", "КРИПТА"),
-    "memecoins": ("🐸", "МЕМКОИНЫ / АЛЬТЫ"),
-}
-
-SENTIMENT_BADGES = {
-    "bullish": "📈 Положительно",
-    "bearish": "📉 Отрицательно",
-    "volatile": "⚡ Волатильно",
-    "neutral": "⚖️ Нейтрально",
+CATEGORY_LABELS = {
+    "geopolitics": "Геополитика",
+    "macro": "Макро",
+    "crypto": "Крипта",
+    "memecoins": "Мемкоины",
 }
 
 COIN_DIRECTION_BADGES = {
@@ -64,55 +57,54 @@ def _format_published_time(published_at: datetime | None, timezone_offset: int) 
 
 
 def _format_item_block(item: AnalyzedNews, index: int = 1, timezone_offset: int = 5) -> str:
-    cat_icon, cat_label = CATEGORY_BADGES.get(item.category, ("📰", "НОВОСТИ"))
-    sentiment_label = SENTIMENT_BADGES.get(item.sentiment, "⚖️ Нейтрально")
-    fire = "🔥 " if item.importance >= 8 else ""
-
+    cat_label = CATEGORY_LABELS.get(item.category, "Крипта")
     title = html.escape(item.title_ru)
     summary = html.escape(item.summary_ru)
-    impact = html.escape(item.crypto_impact_ru)
     source = html.escape(item.source)
     url = _safe_url(item.url)
     pub_time = _format_published_time(item.published_at, timezone_offset)
-    time_suffix = f"  •  🕒 {pub_time}" if pub_time else ""
 
-    lines = [f"<b>{index}.</b> {fire}{cat_icon} <b>[{cat_label}] {title}</b>{time_suffix}"]
+    lines = [f"<b>{index}. {title}</b>"]
     if summary:
         lines.append(summary)
-    if impact:
-        lines.append(f"💡 <i>Крипта ({sentiment_label}):</i> {impact}")
-    else:
-        lines.append(f"💡 <i>Фон для крипты:</i> {sentiment_label}")
-
-    if url:
-        lines.append(f'🔗 <a href="{url}">{source}</a>  •  Важность: {item.importance}/10')
-    else:
-        lines.append(f"🔗 {source}  •  Важность: {item.importance}/10")
 
     if item.coin_impacts:
-        lines.append("🎯 <b>Влияние на монеты:</b>")
         for ci in item.coin_impacts:
             coin_name = html.escape(ci.coin)
             dir_badge = COIN_DIRECTION_BADGES.get(ci.direction, "🟡 Волатильно")
             if ci.reason_ru:
                 reason = html.escape(ci.reason_ru)
-                lines.append(f"  • <b>{coin_name}</b> — {dir_badge} ({reason})")
+                lines.append(f"<b>{coin_name}</b> · {dir_badge} — {reason}")
             else:
-                lines.append(f"  • <b>{coin_name}</b> — {dir_badge}")
+                lines.append(f"<b>{coin_name}</b> · {dir_badge}")
+
+    meta_parts = [cat_label]
+    if pub_time:
+        meta_parts.append(pub_time)
+    if url:
+        meta_parts.append(f'<a href="{url}">{source}</a>')
+    else:
+        meta_parts.append(source)
+    lines.append(f"<i>{' · '.join(meta_parts)}</i>")
 
     return "\n".join(lines)
 
 
-def format_digest_messages(digest: DigestResult, timezone_offset: int = 5) -> List[str]:
-    """Build one or more Telegram HTML messages within the 4096-character limit."""
+def format_digest_messages(
+    digest: DigestResult,
+    timezone_offset: int = 5,
+    daily_number: int = 1,
+) -> List[str]:
+    """Build minimalist Telegram HTML messages with daily date and sequential number."""
     if not digest.items:
         return []
 
-    header = (
-        f"📊 <b>Общий фон:</b> {html.escape(digest.market_mood_ru)}"
-        if digest.market_mood_ru
-        else ""
-    )
+    tz = timezone(timedelta(hours=timezone_offset))
+    now_local = datetime.now(tz)
+    date_str = now_local.strftime("%d.%m.%Y")
+    time_str = now_local.strftime("%H:%M")
+
+    header = f"<b>{date_str}  ·  #{daily_number}</b>  <i>({time_str})</i>\n──────────"
     blocks = [
         _format_item_block(item, index=idx, timezone_offset=timezone_offset)
         for idx, item in enumerate(digest.items, start=1)
@@ -122,12 +114,11 @@ def format_digest_messages(digest: DigestResult, timezone_offset: int = 5) -> Li
     current = header
 
     for block in blocks:
-        candidate = f"{current}\n\n{block}" if current else block
+        candidate = f"{current}\n\n{block}"
         if _visible_len(candidate) <= TELEGRAM_MAX_LEN:
             current = candidate
         else:
-            if current:
-                messages.append(current)
+            messages.append(current)
             current = block
 
     if current:

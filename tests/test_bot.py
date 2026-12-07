@@ -94,6 +94,23 @@ class TestNewsBot(unittest.TestCase):
                 )
             )
 
+    def test_daily_message_counter_increments_and_resets_on_new_day(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp_dir:
+            db_file = Path(tmp_dir) / "seen.json"
+            storage = SeenStorage(path=db_file, retention_days=7)
+            self.assertEqual(storage.next_daily_number(timezone_offset=5), 1)
+            storage.record_daily_send(timezone_offset=5)
+            storage.save()
+
+            reloaded = SeenStorage(path=db_file, retention_days=7)
+            self.assertEqual(reloaded.next_daily_number(timezone_offset=5), 2)
+            reloaded.record_daily_send(timezone_offset=5)
+            self.assertEqual(reloaded.next_daily_number(timezone_offset=5), 3)
+
+            # Simulate previous day stored -> should reset to 1
+            reloaded.daily_date = "2020-01-01"
+            self.assertEqual(reloaded.next_daily_number(timezone_offset=5), 1)
+
     def test_deduplicate_batch_keeps_higher_priority(self) -> None:
         a = _make_news(
             "https://site-a.com/1",
@@ -216,7 +233,7 @@ class TestNewsBot(unittest.TestCase):
             items=items,
             used_ai=True,
         )
-        messages = format_digest_messages(digest, timezone_offset=5)
+        messages = format_digest_messages(digest, timezone_offset=5, daily_number=2)
         self.assertGreaterEqual(len(messages), 2)
         for msg in messages:
             self.assertLessEqual(_visible_len(msg), TELEGRAM_MAX_LEN)
@@ -224,11 +241,11 @@ class TestNewsBot(unittest.TestCase):
             self.assertIn("&lt;script&gt;", msg)
             self.assertNotIn("Дайджест", msg)
             self.assertNotIn("без AI", msg)
-        # 14:15 UTC -> 19:15 UTC+5
-        self.assertIn("<b>1.</b>", messages[0])
-        self.assertIn("<b>2.</b>", messages[0])
-        self.assertIn("🕒 06.12 19:15", messages[0])
-        self.assertIn("🎯 <b>Влияние на монеты:</b>", messages[0])
+        # Daily header with #2, numbered headlines, official publication time (14:15 UTC -> 19:15 UTC+5)
+        self.assertIn("#2</b>", messages[0])
+        self.assertIn("<b>1. Заголовок #0", messages[0])
+        self.assertIn("<b>2. Заголовок #1", messages[0])
+        self.assertIn("06.12 19:15", messages[0])
         self.assertIn("🔴 Отрицательно", messages[0])
         self.assertIn("🟢 Положительно", messages[0])
 
@@ -236,7 +253,9 @@ class TestNewsBot(unittest.TestCase):
         non_ai_msgs = format_digest_messages(
             DigestResult(market_mood_ru="", items=items[:1], used_ai=False),
             timezone_offset=5,
+            daily_number=1,
         )
+        self.assertIn("#1</b>", non_ai_msgs[0])
         self.assertNotIn("Дайджест", non_ai_msgs[0])
         self.assertNotIn("без AI", non_ai_msgs[0])
 

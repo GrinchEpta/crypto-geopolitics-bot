@@ -84,6 +84,8 @@ class SeenStorage:
         self.retention_days = retention_days
         self.items: Dict[str, dict] = {}
         self.last_run: str | None = None
+        self.daily_date: str | None = None
+        self.daily_count: int = 0
         self._recent_token_sets: List[Set[str]] = []
         self.load()
 
@@ -91,15 +93,21 @@ class SeenStorage:
         if not self.path.exists():
             self.items = {}
             self.last_run = None
+            self.daily_date = None
+            self.daily_count = 0
             self._recent_token_sets = []
             return
         try:
             raw = json.loads(self.path.read_text(encoding="utf-8"))
             self.items = raw.get("items", {}) if isinstance(raw, dict) else {}
             self.last_run = raw.get("last_run") if isinstance(raw, dict) else None
-        except (json.JSONDecodeError, OSError):
+            self.daily_date = raw.get("daily_date") if isinstance(raw, dict) else None
+            self.daily_count = int(raw.get("daily_count", 0) or 0) if isinstance(raw, dict) else 0
+        except (json.JSONDecodeError, OSError, TypeError, ValueError):
             self.items = {}
             self.last_run = None
+            self.daily_date = None
+            self.daily_count = 0
         self._prune()
         self._rebuild_token_index()
 
@@ -156,10 +164,29 @@ class SeenStorage:
         self.last_run = now_iso
         self._prune()
 
+    def next_daily_number(self, timezone_offset: int = 5) -> int:
+        """Return the sequential message number for today (resets to 1 each new local day)."""
+        today = datetime.now(timezone(timedelta(hours=timezone_offset))).strftime("%Y-%m-%d")
+        if self.daily_date == today:
+            return self.daily_count + 1
+        return 1
+
+    def record_daily_send(self, timezone_offset: int = 5) -> int:
+        """Increment and store today's sent message counter."""
+        today = datetime.now(timezone(timedelta(hours=timezone_offset))).strftime("%Y-%m-%d")
+        if self.daily_date == today:
+            self.daily_count += 1
+        else:
+            self.daily_date = today
+            self.daily_count = 1
+        return self.daily_count
+
     def save(self) -> None:
         self.path.parent.mkdir(parents=True, exist_ok=True)
         payload = {
             "last_run": self.last_run or datetime.now(timezone.utc).isoformat(),
+            "daily_date": self.daily_date,
+            "daily_count": self.daily_count,
             "items": self.items,
         }
         self.path.write_text(

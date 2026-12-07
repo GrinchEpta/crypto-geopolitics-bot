@@ -70,7 +70,12 @@ def main() -> int:
             storage.save()
         return 0
 
-    messages = format_digest_messages(digest, timezone_offset=settings.timezone_offset)
+    daily_number = storage.next_daily_number(timezone_offset=settings.timezone_offset)
+    messages = format_digest_messages(
+        digest,
+        timezone_offset=settings.timezone_offset,
+        daily_number=daily_number,
+    )
 
     if args.dry_run:
         logger.info("DRY RUN — Telegram messages (%d):", len(messages))
@@ -85,9 +90,10 @@ def main() -> int:
         logger.error("Failed to deliver digest to Telegram. State will NOT be updated.")
         return 1
 
-    logger.info("Successfully delivered digest (%d items, %d message(s)).", len(digest.items), len(messages))
+    logger.info("Successfully delivered digest #%d (%d items, %d message(s)).", daily_number, len(digest.items), len(messages))
 
     if not args.no_save:
+        storage.record_daily_send(timezone_offset=settings.timezone_offset)
         storage.mark_seen([(item.id, item.title) for item in unseen[: settings.max_candidates_for_ai]])
         storage.save()
 
