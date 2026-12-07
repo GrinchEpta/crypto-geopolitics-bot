@@ -225,6 +225,8 @@ class TestNewsBot(unittest.TestCase):
             self.assertNotIn("Дайджест", msg)
             self.assertNotIn("без AI", msg)
         # 14:15 UTC -> 19:15 UTC+5
+        self.assertIn("<b>1.</b>", messages[0])
+        self.assertIn("<b>2.</b>", messages[0])
         self.assertIn("🕒 06.12 19:15", messages[0])
         self.assertIn("🎯 <b>Влияние на монеты:</b>", messages[0])
         self.assertIn("🔴 Отрицательно", messages[0])

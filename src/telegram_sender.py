@@ -63,9 +63,9 @@ def _format_published_time(published_at: datetime | None, timezone_offset: int) 
     return local_dt.strftime("%d.%m %H:%M")
 
 
-def _format_item_block(item: AnalyzedNews, timezone_offset: int = 5) -> str:
+def _format_item_block(item: AnalyzedNews, index: int = 1, timezone_offset: int = 5) -> str:
     cat_icon, cat_label = CATEGORY_BADGES.get(item.category, ("📰", "НОВОСТИ"))
-    sentiment_label = SENTIMENT_BADGES.get(item.sentiment, "⚖️ Нейтральный")
+    sentiment_label = SENTIMENT_BADGES.get(item.sentiment, "⚖️ Нейтрально")
     fire = "🔥 " if item.importance >= 8 else ""
 
     title = html.escape(item.title_ru)
@@ -76,7 +76,7 @@ def _format_item_block(item: AnalyzedNews, timezone_offset: int = 5) -> str:
     pub_time = _format_published_time(item.published_at, timezone_offset)
     time_suffix = f"  •  🕒 {pub_time}" if pub_time else ""
 
-    lines = [f"{fire}{cat_icon} <b>[{cat_label}] {title}</b>{time_suffix}"]
+    lines = [f"<b>{index}.</b> {fire}{cat_icon} <b>[{cat_label}] {title}</b>{time_suffix}"]
     if summary:
         lines.append(summary)
     if impact:
@@ -113,7 +113,10 @@ def format_digest_messages(digest: DigestResult, timezone_offset: int = 5) -> Li
         if digest.market_mood_ru
         else ""
     )
-    blocks = [_format_item_block(item, timezone_offset=timezone_offset) for item in digest.items]
+    blocks = [
+        _format_item_block(item, index=idx, timezone_offset=timezone_offset)
+        for idx, item in enumerate(digest.items, start=1)
+    ]
 
     messages: List[str] = []
     current = header
