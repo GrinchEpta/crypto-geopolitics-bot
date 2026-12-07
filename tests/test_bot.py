@@ -184,10 +184,11 @@ class TestNewsBot(unittest.TestCase):
             category="crypto",
             priority=2,
         )
-        digest = fallback_keyword_filter([good, noise], settings, reason="test")
+        digest = fallback_keyword_filter([good, noise], settings, reason="test", translate=False)
         self.assertFalse(digest.used_ai)
         self.assertEqual(len(digest.items), 1)
         self.assertEqual(digest.items[0].id, good.id)
+        self.assertNotIn("AI-анализ", digest.items[0].crypto_impact_ru)
 
     def test_format_digest_escapes_html_and_splits_long_messages(self) -> None:
         pub_utc = datetime(2026, 12, 6, 14, 15, tzinfo=timezone.utc)
@@ -221,12 +222,21 @@ class TestNewsBot(unittest.TestCase):
             self.assertLessEqual(_visible_len(msg), TELEGRAM_MAX_LEN)
             self.assertNotIn("<script>", msg)
             self.assertIn("&lt;script&gt;", msg)
-        self.assertIn("UTC+5", messages[0])
+            self.assertNotIn("Дайджест", msg)
+            self.assertNotIn("без AI", msg)
         # 14:15 UTC -> 19:15 UTC+5
         self.assertIn("🕒 06.12 19:15", messages[0])
         self.assertIn("🎯 <b>Влияние на монеты:</b>", messages[0])
         self.assertIn("🔴 Отрицательно", messages[0])
         self.assertIn("🟢 Положительно", messages[0])
+
+        # Also confirm no "без AI" / "Дайджест" banner when used_ai=False
+        non_ai_msgs = format_digest_messages(
+            DigestResult(market_mood_ru="", items=items[:1], used_ai=False),
+            timezone_offset=5,
+        )
+        self.assertNotIn("Дайджест", non_ai_msgs[0])
+        self.assertNotIn("без AI", non_ai_msgs[0])
 
 
 if __name__ == "__main__":

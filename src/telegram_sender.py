@@ -108,32 +108,23 @@ def format_digest_messages(digest: DigestResult, timezone_offset: int = 5) -> Li
     if not digest.items:
         return []
 
-    tz = timezone(timedelta(hours=timezone_offset))
-    now_local = datetime.now(tz)
-    sign = "+" if timezone_offset >= 0 else ""
-    tz_label = f"UTC{sign}{timezone_offset}"
-
-    header_lines = [
-        f"🌐 <b>Дайджест: Геополитика и Крипторынок</b>",
-        f"🕒 {now_local.strftime('%d.%m.%Y %H:%M')} ({tz_label})  •  Важных новостей: {len(digest.items)}",
-    ]
-    if digest.market_mood_ru:
-        header_lines.append(f"\n📊 <b>Общий фон:</b> {html.escape(digest.market_mood_ru)}")
-    if not digest.used_ai:
-        header_lines.append("\n⚠️ <i>Режим без AI-перевода (фильтр по ключевым словам)</i>")
-
-    header = "\n".join(header_lines)
+    header = (
+        f"📊 <b>Общий фон:</b> {html.escape(digest.market_mood_ru)}"
+        if digest.market_mood_ru
+        else ""
+    )
     blocks = [_format_item_block(item, timezone_offset=timezone_offset) for item in digest.items]
 
     messages: List[str] = []
     current = header
 
     for block in blocks:
-        candidate = f"{current}\n\n{block}"
+        candidate = f"{current}\n\n{block}" if current else block
         if _visible_len(candidate) <= TELEGRAM_MAX_LEN:
             current = candidate
         else:
-            messages.append(current)
+            if current:
+                messages.append(current)
             current = block
 
     if current:

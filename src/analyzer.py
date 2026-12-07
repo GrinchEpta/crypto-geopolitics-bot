@@ -358,12 +358,46 @@ def _infer_fallback_coin_impacts(haystack: str, category: str) -> tuple[str, Lis
     return sentiment, [CoinImpact(coin=c, direction=direction) for c in detected]
 
 
+def _translate_to_ru_backup(text: str) -> str:
+    """Free backup Russian translation when all AI models are temporarily unreachable."""
+    cleaned = (text or "").strip()
+    if not cleaned:
+        return ""
+    # Если текст уже на кириллице — переводить не нужно
+    if re.search(r"[а-яА-ЯёЁ]{4,}", cleaned):
+        return cleaned
+    try:
+        import requests
+
+        resp = requests.get(
+            "https://translate.googleapis.com/translate_a/single",
+            params={
+                "client": "gtx",
+                "sl": "auto",
+                "tl": "ru",
+                "dt": "t",
+                "q": cleaned[:500],
+            },
+            timeout=6,
+        )
+        if resp.status_code == 200:
+            data = resp.json()
+            if isinstance(data, list) and data and isinstance(data[0], list):
+                translated = "".join(part[0] for part in data[0] if isinstance(part, list) and part and part[0])
+                if translated.strip():
+                    return translated.strip()
+    except Exception as exc:
+        logger.debug("Backup translation failed: %s", exc)
+    return cleaned
+
+
 def fallback_keyword_filter(
     candidates: List[NewsItem],
     settings: Settings,
     reason: str = "",
+    translate: bool = True,
 ) -> DigestResult:
-    """Deterministic keyword-based fallback if Gemini API is unavailable."""
+    """Deterministic keyword-based fallback with Russian translation if Gemini API is unavailable."""
     scored: List[tuple[int, str, str, NewsItem]] = []
     for item in candidates:
         haystack = f"{item.title} {item.summary}".lower()
@@ -397,15 +431,18 @@ def fallback_keyword_filter(
     result_items: List[AnalyzedNews] = []
     for imp, cat, haystack, item in scored[: settings.max_news_per_digest]:
         sentiment, coin_impacts = _infer_fallback_coin_impacts(haystack, cat)
+        title_ru = _translate_to_ru_backup(item.title) if translate else item.title
+        raw_summary = item.summary[:220] if item.summary else ""
+        summary_ru = _translate_to_ru_backup(raw_summary) if (translate and raw_summary) else raw_summary
         result_items.append(
             AnalyzedNews(
                 id=item.id,
                 category=cat,
                 importance=imp,
                 sentiment=sentiment,
-                title_ru=item.title,
-                summary_ru=item.summary[:220] if item.summary else "",
-                crypto_impact_ru="Отобрано по ключевым словам (AI-анализ временно недоступен).",
+                title_ru=title_ru,
+                summary_ru=summary_ru,
+                crypto_impact_ru="",
                 source=item.source,
                 url=item.url,
                 published_at=item.published_at,
@@ -481,9 +518,10 @@ def analyze_news(candidates: List[NewsItem], settings: Settings) -> DigestResult
     models_to_try: List[str] = []
     for m in (
         settings.gemini_model,
-        "gemini-3.5-flash",
         "gemini-3.5-flash-lite",
-        "gemini-flash-latest",
+        "gemini-flash-lite-latest",
+        "gemini-3.5-flash",
+        "gemini-3.1-flash-lite",
     ):
         if m and m not in models_to_try:
             models_to_try.append(m)
@@ -496,6 +534,7 @@ def analyze_news(candidates: List[NewsItem], settings: Settings) -> DigestResult
                 api_key=settings.gemini_api_key,
                 model_name=model_name,
                 user_payload=user_payload,
+                timeout=60,
             )
             digest = _parse_ai_response(raw_text, candidates_by_id, settings)
             logger.info("Gemini (%s) selected %d important items.", model_name, len(digest.items))
