@@ -1,424 +1,8 @@
 {
-  "last_run": "2026-12-14T01:42:32.440069+00:00",
+  "last_run": "2026-12-14T17:02:25.037880+00:00",
   "daily_date": "2026-12-14",
-  "daily_count": 1,
+  "daily_count": 2,
   "items": {
-    "35e58d6bd866a774": {
-      "title": "Vanderbilt's Tyler Tanner discusses what his parents mean to him",
-      "seen_at": "2026-12-07T04:07:30.389114+00:00"
-    },
-    "6d4970fc202f2364": {
-      "title": "DOJ investigates Alice Huang over potential foreign-agent violations, CBS says",
-      "seen_at": "2026-12-07T04:07:30.389114+00:00"
-    },
-    "423c82f667c90a75": {
-      "title": "New 23-hour-a-day Wall Street trading kicks off in Asia",
-      "seen_at": "2026-12-07T04:07:30.389114+00:00"
-    },
-    "81d57336936d7e75": {
-      "title": "Nasdaq and NYSE Arca Introduce 23-Hour Trading, Opening a New Era for Bitcoin ETFs",
-      "seen_at": "2026-12-07T04:07:30.389114+00:00"
-    },
-    "c71dca0259dd36cb": {
-      "title": "Bitcoin rebounds past $46,000 as AI labs calm encryption panic, but choppy trading ahead",
-      "seen_at": "2026-12-07T04:07:30.389114+00:00"
-    },
-    "6cc80eb627499672": {
-      "title": "🇺🇸 Elon revealed one of the wildest things DOGE found inside the U.S. government's payment system. \"There were just vast numbers of payments going through that had no congressional payment code associ",
-      "seen_at": "2026-12-07T04:07:30.389114+00:00"
-    },
-    "7f91574c8ec92951": {
-      "title": "Bitcoin Rises But Remains Below $50,000 -- Market Talk",
-      "seen_at": "2026-12-07T04:07:30.389114+00:00"
-    },
-    "47d28009413da228": {
-      "title": "Nicholas Kristof: Because of Elon Musk’s DOGE Cuts, a Girl Who Was Raped Couldn’t Get Health Aid, and Instead Got Pregnant and STD",
-      "seen_at": "2026-12-07T04:07:30.389114+00:00"
-    },
-    "e526931ca2bca924": {
-      "title": "Benny Johnson: Elon Musk claims DOGE saves U.S. taxpayers $100 to $200 billion a year",
-      "seen_at": "2026-12-07T04:07:30.389114+00:00"
-    },
-    "5a9c6acc2f0efcf0": {
-      "title": "Even Peter Schiff Says Bitcoin Slump Is Not a Crisis",
-      "seen_at": "2026-12-07T04:07:30.389114+00:00"
-    },
-    "7e67d13c0f426c8e": {
-      "title": "BTC price range on Dec 6, 2026 at 11pm EST Crypto Prediction Market",
-      "seen_at": "2026-12-07T04:07:30.389114+00:00"
-    },
-    "28cb43081e3f3dfa": {
-      "title": "Bitcoin, Ethereum, XRP, Dogecoin Recover As Investors Grapple ‘Extreme Fear’: Analyst Says a BTC Retest o",
-      "seen_at": "2026-12-07T04:07:30.389114+00:00"
-    },
-    "2d1dec20350ec0d5": {
-      "title": "U.S. says it disabled tanker trying to run Iran blockade as Hormuz talks stall",
-      "seen_at": "2026-12-07T04:07:30.389114+00:00"
-    },
-    "def5fe46c77ecf6d": {
-      "title": "Gold approaches $3,750! With the Federal Reserve’s hawkish tone lingering, why is capital suddenly flowing back into traditional safe-haven assets?",
-      "seen_at": "2026-12-07T04:07:30.389114+00:00"
-    },
-    "46d50280089c6973": {
-      "title": "American detained by Israel, US Embassy refused to help",
-      "seen_at": "2026-12-07T04:07:30.389114+00:00"
-    },
-    "d028b413f8bef55c": {
-      "title": "How will Tennessee's disruptive defense match up against Iowa?",
-      "seen_at": "2026-12-07T04:07:30.389114+00:00"
-    },
-    "27e381d584157e15": {
-      "title": "Cali Smallwood recaps hot-shooting night in Mississippi State's win",
-      "seen_at": "2026-12-07T04:07:30.389114+00:00"
-    },
-    "5a6d4f93620cfb75": {
-      "title": "Middle East oil shock sent Thai inflation to 3.9% in October",
-      "seen_at": "2026-12-07T04:07:30.389114+00:00"
-    },
-    "fe6f2e493e4cc2d6": {
-      "title": "Musk says SpaceX shares could reach Trump Accounts within a week",
-      "seen_at": "2026-12-07T04:07:30.389114+00:00"
-    },
-    "7a47ba8107740c08": {
-      "title": "The Case For Peak Inflation",
-      "seen_at": "2026-12-07T04:07:30.389114+00:00"
-    },
-    "ae688831a98848b6": {
-      "title": "Trump urges Federal Reserve to approve 'giant' interest-rate cut",
-      "seen_at": "2026-12-07T04:07:30.389114+00:00"
-    },
-    "29b6f7ea14cb44b9": {
-      "title": "DOGE makes payment codes mandatory, Musk claims $100–$200 billion in annual savings",
-      "seen_at": "2026-12-07T04:07:30.389114+00:00"
-    },
-    "a20e25cb381f194b": {
-      "title": "Bitcoin hovers at lowest in almost 3 years, hurt by AI threat to encryption",
-      "seen_at": "2026-12-07T04:07:30.389114+00:00"
-    },
-    "cfd43797900acaee": {
-      "title": "Shiba Inu exchange outflows top 1 trillion SHIB as whale accumulation stays quiet",
-      "seen_at": "2026-12-07T04:07:30.389114+00:00"
-    },
-    "bfca73366898d1f7": {
-      "title": "Search for missing MH370 plane resumes, families say, as they 'remain hopeful'",
-      "seen_at": "2026-12-07T04:07:30.389114+00:00"
-    },
-    "3ed768aa247f77f3": {
-      "title": "Memecoins surged on Sunday after a sell-off, bu...",
-      "seen_at": "2026-12-07T04:07:30.389114+00:00"
-    },
-    "d7cb1ee21da2edb2": {
-      "title": "Eisenkot says he's ready to form Israeli government",
-      "seen_at": "2026-12-07T04:07:30.389114+00:00"
-    },
-    "32f42d7760626fcc": {
-      "title": "Bitcoin Breaks Below Cathie Wood's Bottom Call: Is a $20,000 Low Next?",
-      "seen_at": "2026-12-07T04:07:30.389114+00:00"
-    },
-    "adfaaf5f5be14566": {
-      "title": "Musk slams Gates again after DOGE claims",
-      "seen_at": "2026-12-07T04:07:30.389114+00:00"
-    },
-    "af78db28ff4a2be8": {
-      "title": "Houthis strike landmark Saudi skyscraper, power plant as Yemen conflict escalates",
-      "seen_at": "2026-12-07T04:07:30.389114+00:00"
-    },
-    "cfdb8861f3544ad0": {
-      "title": "Trump turns up heat on Fed, demands ‘giant’ rate cut as inflation refuses to cool",
-      "seen_at": "2026-12-07T04:07:30.389114+00:00"
-    },
-    "332e556fd04f3cdf": {
-      "title": "Dollar Strength Holds as Federal Reserve Interest Rate Decision Nears",
-      "seen_at": "2026-12-07T04:07:30.389114+00:00"
-    },
-    "afc623dac5f39861": {
-      "title": "Cyberattack disrupts Bain-backed software firm WHI's IPO plan, sources say",
-      "seen_at": "2026-12-07T04:07:30.389114+00:00"
-    },
-    "acf22693e0768a66": {
-      "title": "US admits F-16 shot down by ‘friendly fire’",
-      "seen_at": "2026-12-07T04:07:30.389114+00:00"
-    },
-    "8622143ded9db8a0": {
-      "title": "Harvard Dropped the AI Bomb in November, and Bitcoin Just Paid the Price",
-      "seen_at": "2026-12-07T04:07:30.389114+00:00"
-    },
-    "f85ed21f98c70aee": {
-      "title": "3 US Economic Events That Could Make or Break Bitcoin's Bounce This Week",
-      "seen_at": "2026-12-07T04:07:30.389114+00:00"
-    },
-    "1fe5a1ee1d4aaef2": {
-      "title": "Hezbollah retreats from airport road on 6th night of Beirut protests",
-      "seen_at": "2026-12-07T04:07:30.389114+00:00"
-    },
-    "e6d620816eeac1b2": {
-      "title": "Search for missing Malaysia Airlines Flight MH370 resumes",
-      "seen_at": "2026-12-07T04:07:30.389114+00:00"
-    },
-    "05acec301ea5898f": {
-      "title": "Death toll in central Nigeria village attacks rises to 98",
-      "seen_at": "2026-12-07T04:07:30.389114+00:00"
-    },
-    "39ff4ad2ed305b17": {
-      "title": "Micron’s stock set to fall as Bernstein warns its memory-chip advantage could flip",
-      "seen_at": "2026-12-07T04:07:30.389114+00:00"
-    },
-    "566ffa60e1a502d8": {
-      "title": "Pakistan says huge car bomb used in mine attack, blames India",
-      "seen_at": "2026-12-07T04:07:30.389114+00:00"
-    },
-    "24f2b820d7d35b82": {
-      "title": "Top Weekly Crypto News: Bitcoin Suffers Record $4 Billion Capitulation, Ripple Accelerates Quantum-Safety Plans, XRPL Lending Upgrade Delayed",
-      "seen_at": "2026-12-07T04:07:30.389114+00:00"
-    },
-    "f3f7217c8a032617": {
-      "title": "Eisenkot wants to be different from Netanyahu",
-      "seen_at": "2026-12-07T04:07:30.389114+00:00"
-    },
-    "78b1e45069e3920d": {
-      "title": "Israeli opposition leader Eisenkot forms a government. What’s next?",
-      "seen_at": "2026-12-07T04:07:30.389114+00:00"
-    },
-    "eda1341b888f4419": {
-      "title": "Mercedes staff agree to work more without extra pay to keep German factories open",
-      "seen_at": "2026-12-07T16:00:31.835347+00:00"
-    },
-    "83ae9ba62a74aa3c": {
-      "title": "Can Fed rate cuts tame inflation?",
-      "seen_at": "2026-12-07T16:00:31.835347+00:00"
-    },
-    "f1477cb937c614f0": {
-      "title": "Vitalik Buterin: Ethereum's cofounder on the future of crypto and AI",
-      "seen_at": "2026-12-07T16:00:31.835347+00:00"
-    },
-    "f348c4a94ef929e9": {
-      "title": "Crypto Market Recap: Bitcoin's Worst Month Since 2022",
-      "seen_at": "2026-12-07T16:00:31.835347+00:00"
-    },
-    "92254727bf4be5aa": {
-      "title": "Elon Musk says Bitcoin has ‘plenty of time’ to address cryptographic threats as Tesla-SpaceX merger talks end",
-      "seen_at": "2026-12-07T16:00:31.835347+00:00"
-    },
-    "982750e717499ba5": {
-      "title": "Five Altcoin Projects Set to Release $67 Million in Tokens This Week",
-      "seen_at": "2026-12-07T16:00:31.835347+00:00"
-    },
-    "4821d312ea41d3fb": {
-      "title": "Altcoin Projects Backed by Binance Labs: Updated YZi Labs Portfolio List",
-      "seen_at": "2026-12-07T16:00:31.835347+00:00"
-    },
-    "16347494bc8ea6d2": {
-      "title": "BlackRock, Coinbase, Strategy Back Developer Push for Post-Quantum Bitcoin Signatures",
-      "seen_at": "2026-12-07T16:00:31.835347+00:00"
-    },
-    "2dafd6881bd60fba": {
-      "title": "Eisenkot in talks to broaden coalition ahead of vote that would unseat Netanyahu as Israel PM",
-      "seen_at": "2026-12-07T16:00:31.835347+00:00"
-    },
-    "2402757e01063064": {
-      "title": "Musk: “Plenty of Time for Bitcoin.” His Fix Is Bigger Keys. Strategy Needs All the Help It Can Get",
-      "seen_at": "2026-12-07T16:00:31.835347+00:00"
-    },
-    "5481e1e2450fd91e": {
-      "title": "XRP price at Dec 7, 2026 at 11am EST Crypto Prediction Market",
-      "seen_at": "2026-12-07T16:00:31.835347+00:00"
-    },
-    "8e9ce0d2526de0bd": {
-      "title": "This tech stock could benefit as bitcoin industry races to upgrade its encryption, says Susquehanna",
-      "seen_at": "2026-12-07T16:00:31.835347+00:00"
-    },
-    "0d3a9c31e831ef29": {
-      "title": "FSU finance expert available for interviews on Federal Reserve’s 2027 economic outlook",
-      "seen_at": "2026-12-07T16:00:31.835347+00:00"
-    },
-    "4ceba3814acd52fc": {
-      "title": "What bitcoin’s worst two-day loss on record signals for the S&P 500’s next move",
-      "seen_at": "2026-12-07T16:00:31.835347+00:00"
-    },
-    "5cd9d707c21f19c1": {
-      "title": "How Tariffs Hit Packaging, and How Brands Respond",
-      "seen_at": "2026-12-07T16:00:31.835347+00:00"
-    },
-    "5a05df793ac2de1e": {
-      "title": "Bitcoin, Ethereum, and XRP Prices Rise. 3 Reasons Crypto Pain Isn’t Over Yet.",
-      "seen_at": "2026-12-07T16:00:31.835347+00:00"
-    },
-    "d1a8f369ac1b2d85": {
-      "title": "Tom Lee calls crypto selloff over AI and quantum fears a ‘fire, ready, aim’ reaction as Bitmine adds 8,623 ETH",
-      "seen_at": "2026-12-07T16:00:31.835347+00:00"
-    },
-    "dcc97e5517ebe60f": {
-      "title": "Binance's chief regulator says it is reviewing exchange's governance and outsourcing after hack",
-      "seen_at": "2026-12-07T16:00:31.835347+00:00"
-    },
-    "0fcbd5e6bf810d32": {
-      "title": "Bitcoin slips below $47,000 as quantum computing risk lingers",
-      "seen_at": "2026-12-07T16:00:31.835347+00:00"
-    },
-    "8de822c6934ce4ac": {
-      "title": "Iran conflict lifts US household costs to $2,340, Moody's analyst says",
-      "seen_at": "2026-12-07T16:00:31.835347+00:00"
-    },
-    "31b6b51b85e2ab05": {
-      "title": "West Virginia revenue chief warns inflation, tariffs cloud economic outlook",
-      "seen_at": "2026-12-07T16:00:31.835347+00:00"
-    },
-    "872f3a6ec312feb8": {
-      "title": "Stock trading is moving toward 24/7. Here are the risks for retail investors",
-      "seen_at": "2026-12-07T16:00:31.835347+00:00"
-    },
-    "a3cd66a5ad594932": {
-      "title": "Trump’s Tariffs Don’t Work - American Enterprise Institute",
-      "seen_at": "2026-12-07T16:00:31.835347+00:00"
-    },
-    "36eb103e08f0e90d": {
-      "title": "Elon Musk's Tesla and SpaceX call off talks over mega-merger",
-      "seen_at": "2026-12-07T16:00:31.835347+00:00"
-    },
-    "59c0173a70e787bc": {
-      "title": "Audi Board Backs $4 Billion Georgia Plant to Skirt US Tariffs",
-      "seen_at": "2026-12-07T16:00:31.835347+00:00"
-    },
-    "5b070892d1a1b112": {
-      "title": "Federal Reserve meeting and Medicare open enrollment",
-      "seen_at": "2026-12-07T16:00:31.835347+00:00"
-    },
-    "4331e57472120afe": {
-      "title": "SpaceX and Tesla terminate merger talks after valuation clash",
-      "seen_at": "2026-12-07T16:00:31.835347+00:00"
-    },
-    "fbc44eb1b0f66b80": {
-      "title": "De Cos Says He’s Ready to Act Decisively on Inflation at ECB",
-      "seen_at": "2026-12-07T16:00:31.835347+00:00"
-    },
-    "f1996f1e78393bb0": {
-      "title": "Lebanon: Two years after conflict, return is not recovery for displaced families",
-      "seen_at": "2026-12-07T16:00:31.835347+00:00"
-    },
-    "35a5c0978dfcfb24": {
-      "title": "Bloomberg strategist Mike McGlone says SHIB and DOGE may need to fall to zero before Bitcoin finds a bottom.",
-      "seen_at": "2026-12-07T16:00:31.835347+00:00"
-    },
-    "f05bfe8a3ba78e9a": {
-      "title": "Growth Is Welcome, but the Problem Is Inflation",
-      "seen_at": "2026-12-07T16:00:31.835347+00:00"
-    },
-    "e5d4496238c85da6": {
-      "title": "Crypto ETF Investors Have Lost Billions Since the Funds Launched. Now What?",
-      "seen_at": "2026-12-07T16:00:31.835347+00:00"
-    },
-    "013661253d136e04": {
-      "title": "AMC Entertainment warns exchanges it will sue over A Meme Coin",
-      "seen_at": "2026-12-07T16:00:31.835347+00:00"
-    },
-    "932723f08bf607d1": {
-      "title": "Bezos' Blue Origin valued at roughly $140 billion after closing first outside funding round",
-      "seen_at": "2026-12-07T16:00:31.835347+00:00"
-    },
-    "49e0e06992cd0e08": {
-      "title": "The Case for Peak Inflation - PIMCO - Commentaries",
-      "seen_at": "2026-12-07T16:00:31.835347+00:00"
-    },
-    "2c91cd0bb39823e3": {
-      "title": "TikTok's $300 million settlement reportedly used for Trump's DC makeover, NYT says",
-      "seen_at": "2026-12-07T16:00:31.835347+00:00"
-    },
-    "bfc760a9842e4129": {
-      "title": "Next ECB boss De Cos sees inflation being pulled in opposite directions",
-      "seen_at": "2026-12-07T16:00:31.835347+00:00"
-    },
-    "fc5b667621d7324d": {
-      "title": "Bitcoin Pares Gains as Concerns Over Cryptocurrency Outlook Persist",
-      "seen_at": "2026-12-07T16:00:31.835347+00:00"
-    },
-    "b770a378a0d7fdb1": {
-      "title": "Bitcoin crash: Deutsche Bank says watch these 3 things before the sell-off ends",
-      "seen_at": "2026-12-07T16:00:31.835347+00:00"
-    },
-    "300653d8b09867d7": {
-      "title": "Bitcoin faces its biggest crisis yet—and is running out of time to solve it",
-      "seen_at": "2026-12-07T16:00:31.835347+00:00"
-    },
-    "cffedae76ec8b392": {
-      "title": "Shiba Inu (SHIB) and Dogecoin (DOGE) Need to Hit Zero for Bitcoin to Bottom, Bloomberg Strategist Says",
-      "seen_at": "2026-12-07T16:00:31.835347+00:00"
-    },
-    "96063a525809e1a8": {
-      "title": "Ethereum, XRP, Dogecoin Crash to Historic Lows: Bottom Levels to Watch",
-      "seen_at": "2026-12-07T16:00:31.835347+00:00"
-    },
-    "cbd93b923c4fb410": {
-      "title": "Fact-checking Trump's claims that there 'is no real inflation'",
-      "seen_at": "2026-12-07T16:00:31.835347+00:00"
-    },
-    "855f98aad5bca293": {
-      "title": "UK to extend digital securities sandbox to 2032 under Project Athena",
-      "seen_at": "2026-12-07T16:00:31.835347+00:00"
-    },
-    "439751a227a33045": {
-      "title": "New stained-glass windows unveiled in Notre-Dame Cathedral",
-      "seen_at": "2026-12-07T16:00:31.835347+00:00"
-    },
-    "3a590effb9c8e397": {
-      "title": "Students’ Day reminds Iranians of the cost of US sanctions on education",
-      "seen_at": "2026-12-07T16:00:31.835347+00:00"
-    },
-    "241352534be70c18": {
-      "title": "Current price of Bitcoin for Dec. 7, 2026",
-      "seen_at": "2026-12-07T16:00:31.835347+00:00"
-    },
-    "ef94573358499654": {
-      "title": "Strategy buys 500 Bitcoin despite $24B in unrealized losses",
-      "seen_at": "2026-12-07T16:00:31.835347+00:00"
-    },
-    "7fa2a1b0d1898dc3": {
-      "title": "CIA chief says Putin unlikely to end Ukraine war this winter as Zelenskyy urges U.S. rethink",
-      "seen_at": "2026-12-07T16:00:31.835347+00:00"
-    },
-    "dfee4d64f3fb8dd6": {
-      "title": "Eisenkot's plan could make him Israel's next PM - but it's a gamble",
-      "seen_at": "2026-12-07T16:00:31.835347+00:00"
-    },
-    "e9c5b6be8ccc90be": {
-      "title": "Michael Saylor’s Strategy buys another 500 BTC despite $24 billion in unrealized bitcoin losses amid AI fears",
-      "seen_at": "2026-12-07T16:00:31.835347+00:00"
-    },
-    "f2912f8c3e92ba2a": {
-      "title": "Bitcoin’s AI security risks are harder to predict than quantum threats",
-      "seen_at": "2026-12-07T16:00:31.835347+00:00"
-    },
-    "dcdaf391f2e84529": {
-      "title": "How will AI influence geopolitics in 2027?",
-      "seen_at": "2026-12-07T16:00:31.835347+00:00"
-    },
-    "d04d7373a73fbebd": {
-      "title": "MicroStrategy Buys Bitcoin at Its Lowest Price Since 2024",
-      "seen_at": "2026-12-07T16:00:31.835347+00:00"
-    },
-    "c9ca9cc5c8a7f6ca": {
-      "title": "Upbit Fuels Quick Gains in Two Altcoins With Its Latest Listings",
-      "seen_at": "2026-12-07T16:00:31.835347+00:00"
-    },
-    "a604995eefb27b15": {
-      "title": "Buy any dip following the Fed meeting: The market has already done the central bank’s job, analyst says",
-      "seen_at": "2026-12-07T16:00:31.835347+00:00"
-    },
-    "292cb616394064d4": {
-      "title": "Bitcoin (BTC) Posts Biggest Daily Gain Since February",
-      "seen_at": "2026-12-07T16:00:31.835347+00:00"
-    },
-    "cff75590dc9b2220": {
-      "title": "Moderate drinkers live longer than people who rarely drink, a new study shows. But it might have more to do with wealth than wine.",
-      "seen_at": "2026-12-07T16:00:31.835347+00:00"
-    },
-    "40baf9b7880c4eb5": {
-      "title": "Nvidia’s stock drops as 10-Q delay raises fresh questions for investors",
-      "seen_at": "2026-12-07T16:00:31.835347+00:00"
-    },
-    "922a05830f5deb9d": {
-      "title": "My husband’s family cut us out of his grandmother’s will and ghosted us. Were we cheated?",
-      "seen_at": "2026-12-07T16:00:31.835347+00:00"
-    },
     "4c59a0a2d150d8ba": {
       "title": "Kalshi wants the Supreme Court to punt on sports prediction markets case",
       "seen_at": "2026-12-07T18:16:09.971579+00:00"
@@ -2998,6 +2582,246 @@
     "624d9aefa6f8209f": {
       "title": "Top Weekly Crypto News: Uphold Introduces XRP-Backed RLUSD Loans, Ripple Names Key Drivers of Institutional Adoption, Cardano Activates ADA Payments on Mainnet",
       "seen_at": "2026-12-14T01:42:32.440069+00:00"
+    },
+    "d191a6e24fd9635f": {
+      "title": "Fed’s Kashkari says crypto has ‘no actual use case’ while touting AI",
+      "seen_at": "2026-12-14T17:02:25.037880+00:00"
+    },
+    "5b5f0b263acffaaf": {
+      "title": "SEC proposes broker-dealer financial responsibility framework for tokenized securities and crypto assets",
+      "seen_at": "2026-12-14T17:02:25.037880+00:00"
+    },
+    "bbdb3c0935db9841": {
+      "title": "Aggies Sign Veteran SEC and Big 12 Forward McKinnan Braswell - Texas A&M Aggies - Official Athletics Website",
+      "seen_at": "2026-12-14T17:02:25.037880+00:00"
+    },
+    "2b106d08219f6267": {
+      "title": "President Trump: Federal Reserve is not doing the proper job; they stifle growth",
+      "seen_at": "2026-12-14T17:02:25.037880+00:00"
+    },
+    "7a8f58199dd776ab": {
+      "title": "Form 8K Bonk Inc For: 14 December By Investing.com",
+      "seen_at": "2026-12-14T17:02:25.037880+00:00"
+    },
+    "8393900d82f3557a": {
+      "title": "Bonk, Inc. shareholders approve director elections and equity plan changes By Investing.com",
+      "seen_at": "2026-12-14T17:02:25.037880+00:00"
+    },
+    "f363758cd056115c": {
+      "title": "BNKK: Bonk Inc. filed SEC Form 8-K: Submission of Matters to a Vote of Security Holders",
+      "seen_at": "2026-12-14T17:02:25.037880+00:00"
+    },
+    "38adc1a29a3d2650": {
+      "title": "Cooling inflation gives Bank of Canada clear signal to pause rate hikes in 2027, economists say",
+      "seen_at": "2026-12-14T17:02:25.037880+00:00"
+    },
+    "f276cdf329508fa8": {
+      "title": "New Economy Minister Says Israel Can't Survive 'Sanctions Regime'",
+      "seen_at": "2026-12-14T17:02:25.037880+00:00"
+    },
+    "7a651e5f57476cb3": {
+      "title": "Canada Inflation Cools to 2.4% in November",
+      "seen_at": "2026-12-14T17:02:25.037880+00:00"
+    },
+    "a8fb9ef25d33d2c5": {
+      "title": "AI, the New Extractive Economy, and Geopolitics",
+      "seen_at": "2026-12-14T17:02:25.037880+00:00"
+    },
+    "57d757d5af94bc72": {
+      "title": "Russia confirms Christmas and New Year ceasefires in Ukraine",
+      "seen_at": "2026-12-14T17:02:25.037880+00:00"
+    },
+    "dc5d4cdf541f0b61": {
+      "title": "Bitcoin Whale Moves $186 Million After Six Years as Dormant Wallets Keep Waking Up",
+      "seen_at": "2026-12-14T17:02:25.037880+00:00"
+    },
+    "ebdaf6752a7be480": {
+      "title": "EU States Agree on New Sanctions Against Russia, Target Moscow's Answer to Starlink",
+      "seen_at": "2026-12-14T17:02:25.037880+00:00"
+    },
+    "fb54f3bc43ec2897": {
+      "title": "White House says there is no active criminal investigation of Federal Reserve governor Lisa Cook",
+      "seen_at": "2026-12-14T17:02:25.037880+00:00"
+    },
+    "5043e82f427c32e5": {
+      "title": "Tether froze more than 3,800 wallets in 2026, bringing its total to $7.2 billion in USDT",
+      "seen_at": "2026-12-14T17:02:25.037880+00:00"
+    },
+    "01ef853c5589699a": {
+      "title": "Crypto Acquisitions Set to Rise in 2027 as IPOs Struggle",
+      "seen_at": "2026-12-14T17:02:25.037880+00:00"
+    },
+    "a9d67190dd6a98f0": {
+      "title": "XRP price at Dec 14, 2026 at 12pm EST Crypto Prediction Market",
+      "seen_at": "2026-12-14T17:02:25.037880+00:00"
+    },
+    "8b4b3a03fe794aa5": {
+      "title": "Israel's new cabinet approves inquiry into 7 October 2023 attack",
+      "seen_at": "2026-12-14T17:02:25.037880+00:00"
+    },
+    "6ab550207d5160a1": {
+      "title": "Here is what the cyberattack against Binance means for crypto custody in Europe",
+      "seen_at": "2026-12-14T17:02:25.037880+00:00"
+    },
+    "0d8653f3e47b8613": {
+      "title": "At least 13 killed in armed attack in Colombia, president says",
+      "seen_at": "2026-12-14T17:02:25.037880+00:00"
+    },
+    "558e8064364ff0c6": {
+      "title": "Strive Adds Another 100 BTC to Its Growing Bitcoin Stash",
+      "seen_at": "2026-12-14T17:02:25.037880+00:00"
+    },
+    "4fa353b5fd0fa105": {
+      "title": "Vietnam’s Leader Courts Trump to Try to Head Off Steep Tariffs",
+      "seen_at": "2026-12-14T17:02:25.037880+00:00"
+    },
+    "4655a017a415eabd": {
+      "title": "Rich TV stocks to watch: Bitcoin rebounds as quantum fears grow",
+      "seen_at": "2026-12-14T17:02:25.037880+00:00"
+    },
+    "c2e4497e54b01a8e": {
+      "title": "Bitcoin Nears a Weekly Death Cross: What Happened the Last Time It Flashed?",
+      "seen_at": "2026-12-14T17:02:25.037880+00:00"
+    },
+    "8bf0b5472afd4752": {
+      "title": "Wall Street’s Grand Bitcoin Experiment Is Showing Its Cracks",
+      "seen_at": "2026-12-14T17:02:25.037880+00:00"
+    },
+    "b6e317b955682ea7": {
+      "title": "Bitcoin, XRP and Ethereum Eye 2.8M Italian Crypto Investors as Bitwise Eyes January Launch",
+      "seen_at": "2026-12-14T17:02:25.037880+00:00"
+    },
+    "add8de198bdfb14b": {
+      "title": "Flyers fans could be close to their first look at new goaltender Erik Portillo",
+      "seen_at": "2026-12-14T17:02:25.037880+00:00"
+    },
+    "d102c7dd064fa9c8": {
+      "title": "Trezor shipping partner leak widens to include 114,000 customers",
+      "seen_at": "2026-12-14T17:02:25.037880+00:00"
+    },
+    "5a31ccb002682583": {
+      "title": "U.S. Treasury yields waver as investors weigh further rates hikes",
+      "seen_at": "2026-12-14T17:02:25.037880+00:00"
+    },
+    "b06a0f3220f4c6f0": {
+      "title": "Bitcoin Fails to Gain Traction as Weak US Demand Persists",
+      "seen_at": "2026-12-14T17:02:25.037880+00:00"
+    },
+    "dfb6423b12851dac": {
+      "title": "CFR's Rebecca Patterson on G20: If tariffs go up, China will retaliate",
+      "seen_at": "2026-12-14T17:02:25.037880+00:00"
+    },
+    "57dabf9ac4f91671": {
+      "title": "Canadian inflation eases, makes case for rate hold in January",
+      "seen_at": "2026-12-14T17:02:25.037880+00:00"
+    },
+    "e83971a255494fda": {
+      "title": "Crypto exchange Kraken launches onchain USDC loans backed by bitcoin",
+      "seen_at": "2026-12-14T17:02:25.037880+00:00"
+    },
+    "76cd5924d8def03a": {
+      "title": "More Altcoins? What to Consider Before Increasing Your Crypto Exposure",
+      "seen_at": "2026-12-14T17:02:25.037880+00:00"
+    },
+    "fdad902e273c16b5": {
+      "title": "Dogecoin price on Dec 14, 2026 at 11am EST Prediction Market",
+      "seen_at": "2026-12-14T17:02:25.037880+00:00"
+    },
+    "a7067e6b1129ba54": {
+      "title": "Bitcoin falls below $47,000 as traders price in more Fed rate hikes",
+      "seen_at": "2026-12-14T17:02:25.037880+00:00"
+    },
+    "361eab2883d63888": {
+      "title": "China earthquake kills 61 as rescuers search for survivors in freezing weather",
+      "seen_at": "2026-12-14T17:02:25.037880+00:00"
+    },
+    "dfa679a794808bb0": {
+      "title": "UK says Russia ‘almost certainly’ behind energy cyberattack",
+      "seen_at": "2026-12-14T17:02:25.037880+00:00"
+    },
+    "ccac8020193c9022": {
+      "title": "In pictures: Lagos holds pet carnival in bid for Guinness World Record",
+      "seen_at": "2026-12-14T17:02:25.037880+00:00"
+    },
+    "c511d798d15d86fe": {
+      "title": "Pepe & Vera Brings Handmade Pasta and Roman-Style Pinsa to the UES",
+      "seen_at": "2026-12-14T17:02:25.037880+00:00"
+    },
+    "01d23129494545c6": {
+      "title": "Armenia commits to start automatic exchange of information on crypto-asset transactions by 2029",
+      "seen_at": "2026-12-14T17:02:25.037880+00:00"
+    },
+    "a0e2d60535debc98": {
+      "title": "Tom Lee says risk-asset selloff is ‘largely behind us’ as Bitmine buys another 7,578 ETH, repurchases $121M in shares",
+      "seen_at": "2026-12-14T17:02:25.037880+00:00"
+    },
+    "da82151a8fe4ec1f": {
+      "title": "The Doral G20: Geopolitics Trumps Economics",
+      "seen_at": "2026-12-14T17:02:25.037880+00:00"
+    },
+    "1236dcd22c13a155": {
+      "title": "ASML, a company crucial to Nvidia's AI chips, is caught in an export controls dispute heading to Trump’s G20",
+      "seen_at": "2026-12-14T17:02:25.037880+00:00"
+    },
+    "2947371f5e6edb5a": {
+      "title": "Miami Takes Center Stage as Markets Wait for More Inflation News | National News | U.S. News",
+      "seen_at": "2026-12-14T17:02:25.037880+00:00"
+    },
+    "2a0f16e373517ec1": {
+      "title": "Bristol Myers' next blockbuster hopes dented by stroke drug trial failure",
+      "seen_at": "2026-12-14T17:02:25.037880+00:00"
+    },
+    "c662bc6e7d71321e": {
+      "title": "Last-minute revelation in Lisa Cook hearing: There’s no DOJ case against her",
+      "seen_at": "2026-12-14T17:02:25.037880+00:00"
+    },
+    "ed8c8e639e590291": {
+      "title": "Nigeria is world's second-deadliest conflict nation after Ukraine - report",
+      "seen_at": "2026-12-14T17:02:25.037880+00:00"
+    },
+    "6576582ad4c4d681": {
+      "title": "Nigeria is world's second deadliest country after Ukraine - Acled report",
+      "seen_at": "2026-12-14T17:02:25.037880+00:00"
+    },
+    "8304f30457382ed3": {
+      "title": "EU sanctions on Russian athletes deepen crisis in international sport",
+      "seen_at": "2026-12-14T17:02:25.037880+00:00"
+    },
+    "450d25980399858f": {
+      "title": "Saudis Tell OPEC That Crude Production Retreated 12% Last Month",
+      "seen_at": "2026-12-14T17:02:25.037880+00:00"
+    },
+    "00a49ec38ed6085b": {
+      "title": "Kicking Off This Season's Readings: Looking Back and Ahead at the SEC Forecast",
+      "seen_at": "2026-12-14T17:02:25.037880+00:00"
+    },
+    "19e0a52226e005b9": {
+      "title": "Houthis claim attack on Saudi Arabia’s Hormuz bypass. Here’s why Yanbu matters",
+      "seen_at": "2026-12-14T17:02:25.037880+00:00"
+    },
+    "da08068bbd1927e1": {
+      "title": "My mother left me her jewelry 10 years ago. My sister now wants proof it’s mine. How can I fight back?",
+      "seen_at": "2026-12-14T17:02:25.037880+00:00"
+    },
+    "6b699607f92be4d7": {
+      "title": "‘I’m so stressed’: My wife wants to buy a $450,000 home, but we have three children and only $80,000 in cash. Who’s right?",
+      "seen_at": "2026-12-14T17:02:25.037880+00:00"
+    },
+    "e9155b7d0aede09c": {
+      "title": "India says sailors missing after attack on UAE boat near Oman",
+      "seen_at": "2026-12-14T17:02:25.037880+00:00"
+    },
+    "5432df358467e54b": {
+      "title": "BeInCrypto Launches Traders' Choice Awards 2026",
+      "seen_at": "2026-12-14T17:02:25.037880+00:00"
+    },
+    "645f9c0fb3c95cc2": {
+      "title": "The Anthropic post-IPO quiet period is over. Here’s how Wall Street banks are valuing the AI giant.",
+      "seen_at": "2026-12-14T17:02:25.037880+00:00"
+    },
+    "7d3ba2bd3132fff0": {
+      "title": "Israel’s new prime minister announces October 7 investigation",
+      "seen_at": "2026-12-14T17:02:25.037880+00:00"
     }
   }
 }
