@@ -1,152 +1,8 @@
 {
-  "last_run": "2026-12-19T01:59:19.766298+00:00",
+  "last_run": "2026-12-19T07:46:16.434890+00:00",
   "daily_date": "2026-12-19",
-  "daily_count": 3,
+  "daily_count": 4,
   "items": {
-    "6f5d2ee8cabb41ff": {
-      "title": "EU ambassadors agree 22nd Russia sanctions package, activating combatant visa ban and restricting Russian athletes",
-      "seen_at": "2026-12-12T06:02:36.581052+00:00"
-    },
-    "99d69aae4c6dea33": {
-      "title": "Ledger confirms Bitcoin app flaw, BitGo CEO on a Satoshi coin dump, and more",
-      "seen_at": "2026-12-12T06:02:36.581052+00:00"
-    },
-    "c40c8d2ed2f3203f": {
-      "title": "Cagliari vs Venezia",
-      "seen_at": "2026-12-12T06:02:36.581052+00:00"
-    },
-    "1eb245efe2b81f7e": {
-      "title": "$Bitcoin (BTC.CC)$",
-      "seen_at": "2026-12-12T06:02:36.581052+00:00"
-    },
-    "66edc1c8670d9e6d": {
-      "title": "Ethereum News Today: Devs Refuse to Budge, ETH Holds Above $1,400",
-      "seen_at": "2026-12-12T06:02:36.581052+00:00"
-    },
-    "23ad4eac34d2fe06": {
-      "title": "Bill Gates Issues Striking Security Warning for Bitcoin and the Global Financial System",
-      "seen_at": "2026-12-12T06:02:36.581052+00:00"
-    },
-    "da5b32fd31c1b1f2": {
-      "title": "Analyst Reveals 3 Altcoins to Avoid Buying? BNB, TAO and ZEC at Risk",
-      "seen_at": "2026-12-12T06:02:36.581052+00:00"
-    },
-    "56a7727fbfc55b3e": {
-      "title": "Weekly Market Wrap: December 11, 2026",
-      "seen_at": "2026-12-12T06:02:36.581052+00:00"
-    },
-    "def973a9e70dc172": {
-      "title": "Here is an Updated XRP Rich List for December 2026",
-      "seen_at": "2026-12-12T06:02:36.581052+00:00"
-    },
-    "412eb5114684d6b0": {
-      "title": "Hartfield product named All SEC Freshman",
-      "seen_at": "2026-12-12T06:02:36.581052+00:00"
-    },
-    "b33e4705c10f653a": {
-      "title": "News | Fed officials warn inflation could worsen, prompting more rate hikes",
-      "seen_at": "2026-12-12T06:02:36.581052+00:00"
-    },
-    "c57970626b26a307": {
-      "title": "Russia, Ukraine agree to Trump-mediated holiday ceasefires",
-      "seen_at": "2026-12-12T06:02:36.581052+00:00"
-    },
-    "9e3b06d82b6a700e": {
-      "title": "Robert Kiyosaki Sells All Crypto: Lessons For Indian Investors",
-      "seen_at": "2026-12-12T06:02:36.581052+00:00"
-    },
-    "bfc67feb63434d15": {
-      "title": "Major Nasdaq-100 Reshuffle: Anthropic Joins as CoreWeave Is Removed",
-      "seen_at": "2026-12-12T06:02:36.581052+00:00"
-    },
-    "48bb13e87e2cf56a": {
-      "title": "Tariffs, tensions and trade: India's T&A industry fights back",
-      "seen_at": "2026-12-12T06:02:36.581052+00:00"
-    },
-    "d187ec9f4052dee0": {
-      "title": "Freedom Holding (FRHC) Investors: Kahn Swick & Foti Investigates Following SEC Fraud Charges Against Company and CEO",
-      "seen_at": "2026-12-12T06:02:36.581052+00:00"
-    },
-    "ca87558896d427ad": {
-      "title": "Senate passes funding bill to avert US government shutdown",
-      "seen_at": "2026-12-12T06:02:36.581052+00:00"
-    },
-    "9496f18b3998b9d2": {
-      "title": "Fed's future unclear as Cook fight rages on",
-      "seen_at": "2026-12-12T06:02:36.581052+00:00"
-    },
-    "f9b62bc592f93cf9": {
-      "title": "Bonk Bros Screenshot 1",
-      "seen_at": "2026-12-12T06:02:36.581052+00:00"
-    },
-    "5260fc1a853b9fde": {
-      "title": "SHIB exchange netflows topped 30 billion tokens...",
-      "seen_at": "2026-12-12T06:02:36.581052+00:00"
-    },
-    "05b37fb7a28f927b": {
-      "title": "US gas prices tomorrow | Prediction Markets",
-      "seen_at": "2026-12-12T06:02:36.581052+00:00"
-    },
-    "882ef99348de0b4a": {
-      "title": "Altcoin spot ETFs: ZEC and NEAR post outflows as others hold steady",
-      "seen_at": "2026-12-12T06:02:36.581052+00:00"
-    },
-    "29e862bb49eec1a7": {
-      "title": "UN warns Israel's actions in Syria could reignite conflict",
-      "seen_at": "2026-12-12T06:02:36.581052+00:00"
-    },
-    "d1379400a6ac6981": {
-      "title": "+10 Billion Shiba Inu (SHIB) in Last 24 Hours: What Pushes Holders to Sell Again?",
-      "seen_at": "2026-12-12T06:02:36.581052+00:00"
-    },
-    "04621f79c3df73b1": {
-      "title": "Shiba Inu Exchange Net Inflows Top 30 Billion SHIB in 24 Hours",
-      "seen_at": "2026-12-12T06:02:36.581052+00:00"
-    },
-    "9de43d82f7825a53": {
-      "title": "3 U.S. Manufacturing Stocks Retail Investors Are Screening As Tariffs Return",
-      "seen_at": "2026-12-12T06:02:36.581052+00:00"
-    },
-    "f2e602bd356d4e23": {
-      "title": "US Semiconductor Imports Hit Historic Record as AI Demand Surges",
-      "seen_at": "2026-12-12T06:02:36.581052+00:00"
-    },
-    "9920ba69822f3f4f": {
-      "title": "Texas Makes a Historic Gold Bet With $500 Million, and Other States Follow Suit",
-      "seen_at": "2026-12-12T06:02:36.581052+00:00"
-    },
-    "d0197b8b7ee0ad4a": {
-      "title": "Muslim leaders respond to Milwaukee shooting",
-      "seen_at": "2026-12-12T06:02:36.581052+00:00"
-    },
-    "2b193dfe23a4bf32": {
-      "title": "Why Israel’s closure of UNRWA schools continues despite UN demands",
-      "seen_at": "2026-12-12T06:02:36.581052+00:00"
-    },
-    "727f15adb210868a": {
-      "title": "US agents search Shen Yun headquarters in New York",
-      "seen_at": "2026-12-12T06:02:36.581052+00:00"
-    },
-    "ce45d333b9ab5c8e": {
-      "title": "XRP Is Down 58% in 2026: Can a Santa Rally Actually Save It?",
-      "seen_at": "2026-12-12T06:02:36.581052+00:00"
-    },
-    "f542e3231e38d750": {
-      "title": "Milwaukee mosque attack: What we know about the victims, suspected gunman",
-      "seen_at": "2026-12-12T06:02:36.581052+00:00"
-    },
-    "0fe9127f93f8c924": {
-      "title": "Anthony Joshua defeats Tyson Fury by decision in a heavyweight boxing fight",
-      "seen_at": "2026-12-12T06:02:36.581052+00:00"
-    },
-    "d3c838377fe5d714": {
-      "title": "The Fed can make Bitcoin trades cheaper to finance without cutting interest rates",
-      "seen_at": "2026-12-12T06:02:36.581052+00:00"
-    },
-    "1bcbb014c96431a5": {
-      "title": "Maryland declares State of Emergency over cyberattacks",
-      "seen_at": "2026-12-12T06:02:36.581052+00:00"
-    },
     "88787325c7a18670": {
       "title": "XRP’s 78% Fall From Record High Has Traders Betting on More Pain",
       "seen_at": "2026-12-12T22:38:03.993637+00:00"
@@ -3806,6 +3662,146 @@
     "4837de002588dff7": {
       "title": "Mourners honour Brooklyn subway station assault victim “Jacky”",
       "seen_at": "2026-12-19T01:59:19.766298+00:00"
+    },
+    "7bf996bbde46b024": {
+      "title": "Hybrid AI Model Forecasts Bitcoin Prices, With Limits on Generalization",
+      "seen_at": "2026-12-19T07:46:16.434890+00:00"
+    },
+    "dc5c6a0880647565": {
+      "title": "1 SOL to KAKI - Solana to Doge KaKi Live Exchange Rate",
+      "seen_at": "2026-12-19T07:46:16.434890+00:00"
+    },
+    "6484b9cc092aee9b": {
+      "title": "Jeffries sets Democrats' first 100 hours: Medicaid, tariffs, and Iran war in focus",
+      "seen_at": "2026-12-19T07:46:16.434890+00:00"
+    },
+    "dcfd6f5c70a0fd8f": {
+      "title": "SOL price on Dec 19, 2026 at 2am EST? | Prediction Markets",
+      "seen_at": "2026-12-19T07:46:16.434890+00:00"
+    },
+    "2ecfcd544a649d87": {
+      "title": "IRS Eases Tax Burden On Foreign Crypto Stakers, Offers Relief From 30% Withholding Rule",
+      "seen_at": "2026-12-19T07:46:16.434890+00:00"
+    },
+    "2d0efbc9a3298e0f": {
+      "title": "SEC Now Presented by Allstate",
+      "seen_at": "2026-12-19T07:46:16.434890+00:00"
+    },
+    "7ff6b58d9e024a7f": {
+      "title": "Dogecoin remained below $0.04990 resistance, wi...",
+      "seen_at": "2026-12-19T07:46:16.434890+00:00"
+    },
+    "21891f91cdaab973": {
+      "title": "Tennessee star Xavier Gilliam named SEC Newcomer of the Year",
+      "seen_at": "2026-12-19T07:46:16.434890+00:00"
+    },
+    "92feca17231e0ce2": {
+      "title": "Binance Confirms Company's Role in $6.3 Billion Crypto Theft",
+      "seen_at": "2026-12-19T07:46:16.434890+00:00"
+    },
+    "10207337809147f2": {
+      "title": "Bitcoin rebounds, SEC clarifies DeFi rules, Bullish clears $4.2B deal | Weekly recap",
+      "seen_at": "2026-12-19T07:46:16.434890+00:00"
+    },
+    "ac0cd437205129b5": {
+      "title": "Dogecoin advances as buyer support fuels renewed optimism",
+      "seen_at": "2026-12-19T07:46:16.434890+00:00"
+    },
+    "a8812b14e46a638e": {
+      "title": "Bitcoin trades above $47k as custody risks reshape crypto market",
+      "seen_at": "2026-12-19T07:46:16.434890+00:00"
+    },
+    "233c9354195e7d08": {
+      "title": "Countries are racing to build small nuclear reactors. They disagree on who should pay",
+      "seen_at": "2026-12-19T07:46:16.434890+00:00"
+    },
+    "428e96cfaf43c653": {
+      "title": "US imposes fresh sanctions targeting Iran’s energy trade",
+      "seen_at": "2026-12-19T07:46:16.434890+00:00"
+    },
+    "0ab3bd8de7b5287d": {
+      "title": "SEC Adopts Repeal of US Stock Order Protection Rule",
+      "seen_at": "2026-12-19T07:46:16.434890+00:00"
+    },
+    "0eb508ab5f647e0f": {
+      "title": "What political, economic, and social factors can lead to ethnic conflict?",
+      "seen_at": "2026-12-19T07:46:16.434890+00:00"
+    },
+    "ff5090bf00392c08": {
+      "title": "FBI ties fake startup CITA Lab to record $6.3B Binance crypto heist",
+      "seen_at": "2026-12-19T07:46:16.434890+00:00"
+    },
+    "1b044c38fe86e8e8": {
+      "title": "Bitcoin’s ‘Waystone’ quantum plan drops Tripwire, old BTC wallets move $92 million, and more",
+      "seen_at": "2026-12-19T07:46:16.434890+00:00"
+    },
+    "4f66302e104e9a02": {
+      "title": "Conflict-Free 3D Motion Planning for Multi-Drone Teams: A Downwash-Aware Hybrid of CBS and Prioritized Planning",
+      "seen_at": "2026-12-19T07:46:16.434890+00:00"
+    },
+    "0351d0693eae0113": {
+      "title": "‘No respite for Putin’: EU locks in Russia sanctions for three years, not six months",
+      "seen_at": "2026-12-19T07:46:16.434890+00:00"
+    },
+    "0b284562a841afd5": {
+      "title": "CyberLeek price today, CYBERLEEK to USD live price, marketcap and chart",
+      "seen_at": "2026-12-19T07:46:16.434890+00:00"
+    },
+    "fdfb37bf34daf587": {
+      "title": "A newly created wallet withdrew 350 billion PEP...",
+      "seen_at": "2026-12-19T07:46:16.434890+00:00"
+    },
+    "85a9cb64731de381": {
+      "title": "Fiji extends state of disaster as El Niño fuels severe drought",
+      "seen_at": "2026-12-19T07:46:16.434890+00:00"
+    },
+    "645945b7673a1b46": {
+      "title": "Diaz scores to put Bayern back on the winning trail against Bremen",
+      "seen_at": "2026-12-19T07:46:16.434890+00:00"
+    },
+    "15f407c920a8cb59": {
+      "title": "UN extends peacekeeping mission in DR Congo for a year",
+      "seen_at": "2026-12-19T07:46:16.434890+00:00"
+    },
+    "9270efec6badc265": {
+      "title": "Thousands of Arab nomads expelled from Niger seek refuge in Nigeria",
+      "seen_at": "2026-12-19T07:46:16.434890+00:00"
+    },
+    "841e3fad842bd647": {
+      "title": "‘I just want my son’: Families of Indian miners reject compensation offer",
+      "seen_at": "2026-12-19T07:46:16.434890+00:00"
+    },
+    "59e6001334b75599": {
+      "title": "‘My son struggles to breathe’: Sudan’s displaced face medicine shortages",
+      "seen_at": "2026-12-19T07:46:16.434890+00:00"
+    },
+    "021a5b5050f849cf": {
+      "title": "Hull City under investigation by regulator over stadium security disclosure",
+      "seen_at": "2026-12-19T07:46:16.434890+00:00"
+    },
+    "49b89363f4a02669": {
+      "title": "Who is David Lisnard, the Cannes mayor shaking up French presidential race?",
+      "seen_at": "2026-12-19T07:46:16.434890+00:00"
+    },
+    "d21e4203a1c3af95": {
+      "title": "MLS Cup: Vancouver Whitecaps beat New England 1-0 to win first title",
+      "seen_at": "2026-12-19T07:46:16.434890+00:00"
+    },
+    "a7a9b6a93d396758": {
+      "title": "‘Shielding families from collapse’: Yemeni women take on low-paid jobs",
+      "seen_at": "2026-12-19T07:46:16.434890+00:00"
+    },
+    "9d8389b456627813": {
+      "title": "Hegseth casts himself apart from ‘boring’ conservatives",
+      "seen_at": "2026-12-19T07:46:16.434890+00:00"
+    },
+    "fe72d3538f3d313d": {
+      "title": "Rubio clears way to deport Somali refugees without permanent residence",
+      "seen_at": "2026-12-19T07:46:16.434890+00:00"
+    },
+    "7a4ecfb026b23710": {
+      "title": "US judge bars use of Guantanamo to hold immigrants awaiting deportation",
+      "seen_at": "2026-12-19T07:46:16.434890+00:00"
     }
   }
 }
