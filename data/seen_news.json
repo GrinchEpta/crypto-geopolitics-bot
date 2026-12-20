@@ -1,212 +1,8 @@
 {
-  "last_run": "2026-12-19T21:36:35.098206+00:00",
+  "last_run": "2026-12-20T00:36:07.015300+00:00",
   "daily_date": "2026-12-20",
-  "daily_count": 1,
+  "daily_count": 2,
   "items": {
-    "88787325c7a18670": {
-      "title": "XRP’s 78% Fall From Record High Has Traders Betting on More Pain",
-      "seen_at": "2026-12-12T22:38:03.993637+00:00"
-    },
-    "4eae35cf20df0f1e": {
-      "title": "2026 WSOP Solana Showdown Bahamas Invitational",
-      "seen_at": "2026-12-12T22:38:03.993637+00:00"
-    },
-    "53c7ce996f4a2ae1": {
-      "title": "How Much XRP Would You Need to Become a Millionaire?",
-      "seen_at": "2026-12-12T22:38:03.993637+00:00"
-    },
-    "77d9f99ee1347f00": {
-      "title": "Muneeb Ali Warns Scientists Won't Share Crypto Flaws With BTC",
-      "seen_at": "2026-12-12T22:38:03.993637+00:00"
-    },
-    "0e8c3e1469fce7df": {
-      "title": "Canada and India conclude trade talks to cut or eliminate tariffs on over 95% of trade, Carney says",
-      "seen_at": "2026-12-12T22:38:03.993637+00:00"
-    },
-    "383c377131f4c8d3": {
-      "title": "India, Canada end trade talks to cut tariffs, Carney says during Modi visit",
-      "seen_at": "2026-12-12T22:38:03.993637+00:00"
-    },
-    "caf35685cf82571b": {
-      "title": "Economist: Trump right to be upset ‘some FOOL’ instituted tariffs, ‘some GOOSE’ closed Hormuz",
-      "seen_at": "2026-12-12T22:38:03.993637+00:00"
-    },
-    "e536100ec0f9b02e": {
-      "title": "212 Billion SHIB in 24 Hours: Shiba Inu Netflow Slumps 446%",
-      "seen_at": "2026-12-12T22:38:03.993637+00:00"
-    },
-    "64b0bb31fce7a3cd": {
-      "title": "Trump signs funding bill to avoid government shutdown",
-      "seen_at": "2026-12-12T22:38:03.993637+00:00"
-    },
-    "fd7c6d965a58587a": {
-      "title": "Michael Saylor Issues New Statement on Bitcoin’s Quantum Security",
-      "seen_at": "2026-12-12T22:38:03.993637+00:00"
-    },
-    "2848551d4b779a64": {
-      "title": "BabyDoge Whale Holds 3.1% of Baby Doge Coin (BABYDOGE) Supply",
-      "seen_at": "2026-12-12T22:38:03.993637+00:00"
-    },
-    "37a1b4d8e52dde2f": {
-      "title": "Indiana St. vs Oregon",
-      "seen_at": "2026-12-12T22:38:03.993637+00:00"
-    },
-    "cd017bbbf8c80a4d": {
-      "title": "Which Cryptos Could Be the Biggest Winners in 2027? Here Are 5 Cryptos With the Potential for Huge Gains",
-      "seen_at": "2026-12-12T22:38:03.993637+00:00"
-    },
-    "9d854da11587c397": {
-      "title": "What Happens if Dogecoin Falls Below 4 Cents?",
-      "seen_at": "2026-12-12T22:38:03.993637+00:00"
-    },
-    "6b90abf10a7acf8b": {
-      "title": "Stock selloff is 'a feature, not a bug' of rate hikes as the Fed needs negative wealth effects",
-      "seen_at": "2026-12-12T22:38:03.993637+00:00"
-    },
-    "3e0a97f03bc7c87f": {
-      "title": "Jada Richard discusses individual lesson, No. 20 Ole Miss' theme",
-      "seen_at": "2026-12-12T22:38:03.993637+00:00"
-    },
-    "027ee98d0ff525f9": {
-      "title": "Pepe (PEPE) Holders on Ethereum Near 580,000, On-Chain Data Shows",
-      "seen_at": "2026-12-12T22:38:03.993637+00:00"
-    },
-    "863ab18d1cb8f876": {
-      "title": "Florida's Denzel Aberdeen on how it feels to play for hometown crowd",
-      "seen_at": "2026-12-12T22:38:03.993637+00:00"
-    },
-    "37ce207b31c0f966": {
-      "title": "Bitcoin cryptographer says moving to new signature cryptography ‘has to be Bitcoin’s top priority’",
-      "seen_at": "2026-12-12T22:38:03.993637+00:00"
-    },
-    "4cbdbb2ba32a622a": {
-      "title": "‘It is not getting better’: Poverty rises again in Milei’s Argentina",
-      "seen_at": "2026-12-12T22:38:03.993637+00:00"
-    },
-    "3e5905856a4b1c21": {
-      "title": "Blast at Serbia explosives factory kills 11 and injures more than 1,700",
-      "seen_at": "2026-12-12T22:38:03.993637+00:00"
-    },
-    "e3cc5d3a1d8a5689": {
-      "title": "Could XRP Ever Be as Big as Bitcoin?",
-      "seen_at": "2026-12-12T22:38:03.993637+00:00"
-    },
-    "800b3494cc64504c": {
-      "title": "What Is Behind the Success of HYPE and NEAR, Two of 2026’s Top-Performing Altcoins?",
-      "seen_at": "2026-12-12T22:38:03.993637+00:00"
-    },
-    "770303603961e0a2": {
-      "title": "Gen Z Holiday Spending Plans Hold Strong Despite Inflation",
-      "seen_at": "2026-12-12T22:38:03.993637+00:00"
-    },
-    "c5b2bb2fe9e4ced4": {
-      "title": "Can Tron and Solana Benefit From Ethereum’s Shrinking Stablecoin Market Share?",
-      "seen_at": "2026-12-12T22:38:03.993637+00:00"
-    },
-    "1b1ad15e1caa24ad": {
-      "title": "Bitcoin’s Mining Difficulty Drops 7.18% as Miners Fight for Survival",
-      "seen_at": "2026-12-12T22:38:03.993637+00:00"
-    },
-    "b3fa79902070d746": {
-      "title": "Hyperliquid (HYPE) Price USD Today, News, Charts, Market Cap",
-      "seen_at": "2026-12-12T22:38:03.993637+00:00"
-    },
-    "dd62e4f015bb0e4c": {
-      "title": "Federal Reserve looks to raise interest rates",
-      "seen_at": "2026-12-12T22:38:03.993637+00:00"
-    },
-    "513e327c49b6187a": {
-      "title": "Trump expected to sign Vietnam trade deal and meet China's Xi at G20 summit",
-      "seen_at": "2026-12-12T22:38:03.993637+00:00"
-    },
-    "f71a6446517d6827": {
-      "title": "Cardano Enters a New Era as Charles Hoskinson Calls for Greater Transparency From Founding Entities",
-      "seen_at": "2026-12-12T22:38:03.993637+00:00"
-    },
-    "44f1714b8c3c40d1": {
-      "title": "Tariffs haven’t changed anything | Tatiana Bailey",
-      "seen_at": "2026-12-12T22:38:03.993637+00:00"
-    },
-    "112f7c3ad06fa40c": {
-      "title": "Encryption fears: Is bitcoin facing an existential threat?",
-      "seen_at": "2026-12-12T22:38:03.993637+00:00"
-    },
-    "ad3be5ed0503e0cc": {
-      "title": "Hotel Don Pepe Gran Meliá Reopens December 21 in Marbella With a Suite Over 1,000 Square Metres",
-      "seen_at": "2026-12-12T22:38:03.993637+00:00"
-    },
-    "0539d5a651917125": {
-      "title": "Aaliyah Chavez highlights trust in Sooner teammates after career day",
-      "seen_at": "2026-12-12T22:38:03.993637+00:00"
-    },
-    "e6144a63479a1b69": {
-      "title": "Is Bitcoin Mining Still Profitable? Miner Pay Just Hit an All-Time Low",
-      "seen_at": "2026-12-12T22:38:03.993637+00:00"
-    },
-    "913abc831b2e9123": {
-      "title": "US-Mexico trade deal at G20 unlikely as Washington steps up tariff pressure",
-      "seen_at": "2026-12-12T22:38:03.993637+00:00"
-    },
-    "d975391a2a4ff426": {
-      "title": "I’m giving my grandkids money when they turn 25 — and the rest when I die. Is that a good plan?",
-      "seen_at": "2026-12-12T22:38:03.993637+00:00"
-    },
-    "601c5dde2d696e65": {
-      "title": "Ethereum’s quantum proposal could leave smaller validators without a vote on transaction finality",
-      "seen_at": "2026-12-12T22:38:03.993637+00:00"
-    },
-    "6eb39adbcd0b84c5": {
-      "title": "Milwaukee Muslim leaders speak out after shooting: ‘Faiths are in danger’",
-      "seen_at": "2026-12-12T22:38:03.993637+00:00"
-    },
-    "7c1b972cbe359f11": {
-      "title": "Belgrade rallies to help victims of deadly factory explosions",
-      "seen_at": "2026-12-12T22:38:03.993637+00:00"
-    },
-    "afee66104abe0c92": {
-      "title": "Trump urges Zelenskyy to make deal to end Ukraine war",
-      "seen_at": "2026-12-12T22:38:03.993637+00:00"
-    },
-    "ae4c33bb714a7426": {
-      "title": "‘Our victory and their defeat,’ Catalan separatist leader upon return",
-      "seen_at": "2026-12-12T22:38:03.993637+00:00"
-    },
-    "c02eff840d04efab": {
-      "title": "A Ledger user says they lost 150 Bitcoin Ordinals from a single wallet",
-      "seen_at": "2026-12-12T22:38:03.993637+00:00"
-    },
-    "5f0cef4234bbd317": {
-      "title": "Italian police fire water cannon as clashes erupt at Rome protest",
-      "seen_at": "2026-12-12T22:38:03.993637+00:00"
-    },
-    "9c4d942831e15c62": {
-      "title": "Mourning Jacky Liang, Asian New Yorkers grapple with what justice means",
-      "seen_at": "2026-12-12T22:38:03.993637+00:00"
-    },
-    "fccc115e11707a34": {
-      "title": "Manchester City and Chelsea share 6-goals as Haaland misses late sitter",
-      "seen_at": "2026-12-12T22:38:03.993637+00:00"
-    },
-    "24668d37303f82c6": {
-      "title": "Hyperliquid’s entry into crypto ETFs reveals who decides which tokens investors own",
-      "seen_at": "2026-12-12T22:38:03.993637+00:00"
-    },
-    "e18a8fb78d952f79": {
-      "title": "Why is Trump ramping up pressure on Cuba – and where does Turkiye fit in?",
-      "seen_at": "2026-12-12T22:38:03.993637+00:00"
-    },
-    "014630366517a87c": {
-      "title": "Barcelona move 11 points clear of Real Madrid with 6-0 win over Malaga",
-      "seen_at": "2026-12-12T22:38:03.993637+00:00"
-    },
-    "aab65e12ab64a7b5": {
-      "title": "The Iran war is costing American families $2,340 each. The Fed’s rate hikes could make things worse.",
-      "seen_at": "2026-12-12T22:38:03.993637+00:00"
-    },
-    "6846e770d0d8c3ce": {
-      "title": "Paris protesters demand French news channel CNews be taken off air",
-      "seen_at": "2026-12-12T22:38:03.993637+00:00"
-    },
     "8a10397056d66fb2": {
       "title": "Trump, on eve of G20 summit, urges Zelenskyy to agree to peace deal",
       "seen_at": "2026-12-13T09:57:42.213024+00:00"
@@ -4314,6 +4110,142 @@
     "789fc9228baa4ec4": {
       "title": "Jerusalem’s Latin Patriarch visits Gaza City",
       "seen_at": "2026-12-19T21:36:35.098206+00:00"
+    },
+    "2c4fe0f6a61a381e": {
+      "title": "Auburn Basketball Suffers Frustrating Loss In SEC VS Big 10 Matchup",
+      "seen_at": "2026-12-20T00:36:07.015300+00:00"
+    },
+    "485f4ddd1c528bfb": {
+      "title": "Import Prices Surge",
+      "seen_at": "2026-12-20T00:36:07.015300+00:00"
+    },
+    "f2490f0befddded8": {
+      "title": "Dogecoin rose 4.9% in 24 hours to $0.04978, nea...",
+      "seen_at": "2026-12-20T00:36:07.015300+00:00"
+    },
+    "837b0e3574d7b884": {
+      "title": "Dogecoin led five crypto assets in 24-hour open-interest growth, rising 7.74% in a Dec. 19 snapshot.",
+      "seen_at": "2026-12-20T00:36:07.015300+00:00"
+    },
+    "c9365ba9926b6f0c": {
+      "title": "How Long Have Bitcoin, Ethereum, XRP, and Solana Taken to Recover From Past Crashes?",
+      "seen_at": "2026-12-20T00:36:07.015300+00:00"
+    },
+    "4b8897aa4043a45e": {
+      "title": "Armstrong recasts Coinbase as an ‘agentic finance company’ built for AI agents",
+      "seen_at": "2026-12-20T00:36:07.015300+00:00"
+    },
+    "431fa8acbd70836d": {
+      "title": "WTIC Price (WTIC)",
+      "seen_at": "2026-12-20T00:36:07.015300+00:00"
+    },
+    "6a555a4564d0189a": {
+      "title": "Grok Predicts Cardano ADA Rally to $4.75 by 2027",
+      "seen_at": "2026-12-20T00:36:07.015300+00:00"
+    },
+    "b7dccbf443883e1d": {
+      "title": "Canton Network activates post-quantum signatures 11 days after fast-tracking rollout",
+      "seen_at": "2026-12-20T00:36:07.015300+00:00"
+    },
+    "98f787404fbedd90": {
+      "title": "SEC's College Football Playoff nightmare gets worse. The numbers are damning",
+      "seen_at": "2026-12-20T00:36:07.015300+00:00"
+    },
+    "4e3d67c685016ee3": {
+      "title": "His stunning exam results sparked suspicions of AI cheating - then he was found dead",
+      "seen_at": "2026-12-20T00:36:07.015300+00:00"
+    },
+    "f302f248a3020461": {
+      "title": "Police arrest hundreds as anti-government protests erupt across France amid Christmas rush",
+      "seen_at": "2026-12-20T00:36:07.015300+00:00"
+    },
+    "700b5a77885ed202": {
+      "title": "Could Shiba Inu Ever Become One of the 20 Biggest Cryptocurrencies Again?",
+      "seen_at": "2026-12-20T00:36:07.015300+00:00"
+    },
+    "ffd54409294eaef9": {
+      "title": "Towards a theory of geopolitics that begins with production, property, imperialism, class struggle",
+      "seen_at": "2026-12-20T00:36:07.015300+00:00"
+    },
+    "21919c1621f28823": {
+      "title": "Russia's women's water polo World Aquatics matches cancelled in Portugal due to EU sanctions",
+      "seen_at": "2026-12-20T00:36:07.015300+00:00"
+    },
+    "8ddae68534c4e87b": {
+      "title": "Bitcoin’s 10 Biggest Headwinds and Tailwinds Heading Into 2027",
+      "seen_at": "2026-12-20T00:36:07.015300+00:00"
+    },
+    "01c676712973bb04": {
+      "title": "France Drops Controversial Crypto Tax Plans From Its 2027 Budget",
+      "seen_at": "2026-12-20T00:36:07.015300+00:00"
+    },
+    "1359aea966008c18": {
+      "title": "Dogecoin and Litecoin Share Miners. What Does Litecoin's Upcoming Halving Mean for the Future of DOGE?",
+      "seen_at": "2026-12-20T00:36:07.015300+00:00"
+    },
+    "b4574bc6f23a0fb0": {
+      "title": "Mary E. Pepe Obituary (2026) - Oceanside, NY - Towers Funeral Home, Inc. - Oceanside",
+      "seen_at": "2026-12-20T00:36:07.015300+00:00"
+    },
+    "e17c1630bb7fb919": {
+      "title": "Little could be enough for altcoins to pump insanely hard after years of being bled dry, Quinten Francois says",
+      "seen_at": "2026-12-20T00:36:07.015300+00:00"
+    },
+    "b06f3133ae9eede5": {
+      "title": "Prediction: Could Stellar (XLM) Reach $10 Before XRP (Ripple)?",
+      "seen_at": "2026-12-20T00:36:07.015300+00:00"
+    },
+    "8649b55255df7fcd": {
+      "title": "It’s not just Bitcoin. 6 crypto stocks hit hard by AI fears today.",
+      "seen_at": "2026-12-20T00:36:07.015300+00:00"
+    },
+    "60dc2bee3d469cf4": {
+      "title": "Audited DeFi protocols Panoptic and EVAA lose over $1.5 million in separate exploits",
+      "seen_at": "2026-12-20T00:36:07.015300+00:00"
+    },
+    "71f1a3e2f19e9c87": {
+      "title": "SEC Now crew analyzes how Tennessee's miscues doomed them",
+      "seen_at": "2026-12-20T00:36:07.015300+00:00"
+    },
+    "1be756e5ec764157": {
+      "title": "Cuban president warns of ‘Hell on Earth’ if US invades",
+      "seen_at": "2026-12-20T00:36:07.015300+00:00"
+    },
+    "ee17b3b0c9c8f52c": {
+      "title": "Anti-govt protests erupt in Israel",
+      "seen_at": "2026-12-20T00:36:07.015300+00:00"
+    },
+    "4f2dcfa93f2a5c20": {
+      "title": "Iran war live: Tehran warns US of ‘greater’ risks if fighting resumes",
+      "seen_at": "2026-12-20T00:36:07.015300+00:00"
+    },
+    "4c6bc7b21c6a8243": {
+      "title": "Why has Nigeria’s national power grid crashed again?",
+      "seen_at": "2026-12-20T00:36:07.015300+00:00"
+    },
+    "319e0f63081e49d8": {
+      "title": "Seven killed as Hasina’s supporters clash with Bangladeshi security forces",
+      "seen_at": "2026-12-20T00:36:07.015300+00:00"
+    },
+    "d081f53060d26ce2": {
+      "title": "Iran claims the US is arming dissidents. Is it true?",
+      "seen_at": "2026-12-20T00:36:07.015300+00:00"
+    },
+    "709e04de5aa670e5": {
+      "title": "UN set for caretaker leader: Here’s what we know",
+      "seen_at": "2026-12-20T00:36:07.015300+00:00"
+    },
+    "e2cf3cdf1a74fec9": {
+      "title": "Arsenal vs Manchester United: Premier League – teams, prediction, lineups",
+      "seen_at": "2026-12-20T00:36:07.015300+00:00"
+    },
+    "6654d2e12bc6ef85": {
+      "title": "Bangladeshi forces kill five and injure 61 at pro-Sheikh Hasina protests",
+      "seen_at": "2026-12-20T00:36:07.015300+00:00"
+    },
+    "d3a1d58249f95884": {
+      "title": "Police fire tear gas as anti-government protests sweep France",
+      "seen_at": "2026-12-20T00:36:07.015300+00:00"
     }
   }
 }
