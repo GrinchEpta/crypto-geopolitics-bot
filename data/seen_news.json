@@ -1,7 +1,7 @@
 {
-  "last_run": "2026-12-21T06:05:25.295782+00:00",
+  "last_run": "2026-12-21T15:58:40.866379+00:00",
   "daily_date": "2026-12-21",
-  "daily_count": 3,
+  "daily_count": 4,
   "items": {
     "d191a6e24fd9635f": {
       "title": "Fed’s Kashkari says crypto has ‘no actual use case’ while touting AI",
@@ -4946,6 +4946,246 @@
     "8b30c584d051e754": {
       "title": "Copper mine in Chile still spilling contaminated water into river",
       "seen_at": "2026-12-21T06:05:25.295782+00:00"
+    },
+    "e8d099f1c89ef723": {
+      "title": "Strategy buys 1,500 BTC, lifting bitcoin treasury holdings to 855,000 as Strive adds 40 more",
+      "seen_at": "2026-12-21T15:58:40.866379+00:00"
+    },
+    "312182d6be8786a5": {
+      "title": "US Imposes Fresh Sanctions on Key Sectors of the Cuban Economy",
+      "seen_at": "2026-12-21T15:58:40.866379+00:00"
+    },
+    "6055157d4cefa543": {
+      "title": "China vows measures against US laws to restrict AI chip exports",
+      "seen_at": "2026-12-21T15:58:40.866379+00:00"
+    },
+    "7897fa763b3e6ea7": {
+      "title": "Thousands without power in northwest US as winter storm snarls travel before Christmas",
+      "seen_at": "2026-12-21T15:58:40.866379+00:00"
+    },
+    "f80eb1864fc3fd9f": {
+      "title": "English court confirms UK sanctions can target overseas traders in Russian oil",
+      "seen_at": "2026-12-21T15:58:40.866379+00:00"
+    },
+    "b778f29f28a35d90": {
+      "title": "OPEC output seen falling to 21% of oil market as war reshapes quotas",
+      "seen_at": "2026-12-21T15:58:40.866379+00:00"
+    },
+    "3c63f60c6167901c": {
+      "title": "Tariffs Threaten GM and Ford’s Lucrative Truck Businesses Again",
+      "seen_at": "2026-12-21T15:58:40.866379+00:00"
+    },
+    "0b380cde8313632b": {
+      "title": "EU, Britain pause EV trade rules for two years to avoid 10% tariffs",
+      "seen_at": "2026-12-21T15:58:40.866379+00:00"
+    },
+    "16df65ebc4cb19fa": {
+      "title": "Dogecoin Bridge Exploit: 2 Septillion Fake DOGE, $4.9M Taken",
+      "seen_at": "2026-12-21T15:58:40.866379+00:00"
+    },
+    "431c96b37230d485": {
+      "title": "Lawsuit challenges Trump renaming of Lake Ontario to Lake America",
+      "seen_at": "2026-12-21T15:58:40.866379+00:00"
+    },
+    "75dcc11a6c55f374": {
+      "title": "Microsoft CEO warns AI could impose a 'permanent tax' on businesses defending against cyberattacks",
+      "seen_at": "2026-12-21T15:58:40.866379+00:00"
+    },
+    "e99720aed44b9104": {
+      "title": "Idled Nomura Crypto Team Plays Padel as Bank Puts Trades on Hold",
+      "seen_at": "2026-12-21T15:58:40.866379+00:00"
+    },
+    "9e220bee3ef0f223": {
+      "title": "Trump Tariffs Now Rest on Four Trade Laws After Court Ruling",
+      "seen_at": "2026-12-21T15:58:40.866379+00:00"
+    },
+    "5b4c313a188122d5": {
+      "title": "The Top Reads of 2026",
+      "seen_at": "2026-12-21T15:58:40.866379+00:00"
+    },
+    "1f3cf667d6b991a2": {
+      "title": "Gold Steadies as Traders Track Higher Dollar Ahead of Key Data",
+      "seen_at": "2026-12-21T15:58:40.866379+00:00"
+    },
+    "1b8f622bcdfd2668": {
+      "title": "Fed’s Favorite Inflation Gauge to Cement Tightening Plans",
+      "seen_at": "2026-12-21T15:58:40.866379+00:00"
+    },
+    "01e9860cf92c600b": {
+      "title": "The Great Transition: Crypto Continues to Enter the Regulatory Perimeter",
+      "seen_at": "2026-12-21T15:58:40.866379+00:00"
+    },
+    "71480e7607d027e1": {
+      "title": "Strive (ASST) Buys 40 Bitcoin for $1.8 Million, Lifting Holdings to 44,350 BTC",
+      "seen_at": "2026-12-21T15:58:40.866379+00:00"
+    },
+    "631475e5355eb29e": {
+      "title": "Solana memecoins in GTA VI before Rockstar even announces a PC version?",
+      "seen_at": "2026-12-21T15:58:40.866379+00:00"
+    },
+    "868c6d2ae31a5ab0": {
+      "title": "Inflation causing increased ingredient prices for tamales",
+      "seen_at": "2026-12-21T15:58:40.866379+00:00"
+    },
+    "6907129f9106a043": {
+      "title": "OpenAI shuts down AI model after it created virtual world for 'wedding'",
+      "seen_at": "2026-12-21T15:58:40.866379+00:00"
+    },
+    "2d7c1b60eea5c58e": {
+      "title": "Bitcoin’s Wall Street Honeymoon Ends With $7 Billion ETF Exodus",
+      "seen_at": "2026-12-21T15:58:40.866379+00:00"
+    },
+    "51f6fe4dba694b1e": {
+      "title": "Tom Lee’s Bitmine reaches 5% of Ethereum supply goal after 17 months of relentless buying",
+      "seen_at": "2026-12-21T15:58:40.866379+00:00"
+    },
+    "e7bcd86e8009b718": {
+      "title": "Strategy Inc Reports 855,000 Bitcoin Holdings and $ 629.5 Million in ATM Net Proceeds",
+      "seen_at": "2026-12-21T15:58:40.866379+00:00"
+    },
+    "9d622e3c86ee6c4f": {
+      "title": "OpenAI launches Voyager, bringing advanced models and capabilities to select companies",
+      "seen_at": "2026-12-21T15:58:40.866379+00:00"
+    },
+    "fb3ca8fc379bc915": {
+      "title": "Bitmine Hits Goal Of Owning 5% Of Ethereum’s Circulating Supply",
+      "seen_at": "2026-12-21T15:58:40.866379+00:00"
+    },
+    "e6665095f81a11e4": {
+      "title": "Short Week Brings Updates on Inflation, GDP | National News | U.S. News",
+      "seen_at": "2026-12-21T15:58:40.866379+00:00"
+    },
+    "635742985d0de751": {
+      "title": "Consumers are a little more upbeat — and still spending a lot more",
+      "seen_at": "2026-12-21T15:58:40.866379+00:00"
+    },
+    "6d3686d735dcc8c6": {
+      "title": "F1 flags explained: Albert Fabrega's F1 TV Tech Talk demo | Crypto.com",
+      "seen_at": "2026-12-21T15:58:40.866379+00:00"
+    },
+    "a915dcf01f25c919": {
+      "title": "MicroStrategy Buys More Bitcoin Even With Crypto Headed for First Back-to-Back Annual Loss",
+      "seen_at": "2026-12-21T15:58:40.866379+00:00"
+    },
+    "1790c881b473fc2a": {
+      "title": "Treasury yields rise as holiday-shortened week begins",
+      "seen_at": "2026-12-21T15:58:40.866379+00:00"
+    },
+    "4f93cdf8cfa01a63": {
+      "title": "MoonPay to roll out stablecoin-linked Visa debit cards in January, hires former Kulipa execs",
+      "seen_at": "2026-12-21T15:58:40.866379+00:00"
+    },
+    "2c9d98f16cc5da28": {
+      "title": "Bitcoin developers explore a cheaper way to shield BTC from quantum attacks",
+      "seen_at": "2026-12-21T15:58:40.866379+00:00"
+    },
+    "9540499fe5fc734b": {
+      "title": "Aptos community approves post-quantum signatures with 100% support",
+      "seen_at": "2026-12-21T15:58:40.866379+00:00"
+    },
+    "46a4b4dd8511bd13": {
+      "title": "COMMENTARY: OPEC was down in 2026, but the world shouldn’t want it out",
+      "seen_at": "2026-12-21T15:58:40.866379+00:00"
+    },
+    "4f141321fc27cfca": {
+      "title": "1 XEXE to ETH - Xmas Pepe to Ethereum Live Exchange Rate",
+      "seen_at": "2026-12-21T15:58:40.866379+00:00"
+    },
+    "3343344ac5007873": {
+      "title": "1 PEPEMAS to XRP - Pepe's Christmas to Ripple Live Exchange Rate",
+      "seen_at": "2026-12-21T15:58:40.866379+00:00"
+    },
+    "4ad408c378acebe2": {
+      "title": "Strategy triples Bitcoin buying to 1,500 BTC as stock sales raise $630M",
+      "seen_at": "2026-12-21T15:58:40.866379+00:00"
+    },
+    "f2f4aa98fa9be5b9": {
+      "title": "David Gokhshtein: Armstrong just realized most tokens are noise after Coinbase listing fees",
+      "seen_at": "2026-12-21T15:58:40.866379+00:00"
+    },
+    "8ad5f5688b48b59e": {
+      "title": "Four Seasons singer Frankie Valli dies aged 92",
+      "seen_at": "2026-12-21T15:58:40.866379+00:00"
+    },
+    "1a9119581aea39a5": {
+      "title": "Bitcoin Weakens as AI Stock Rebound Bypasses Digital Assets",
+      "seen_at": "2026-12-21T15:58:40.866379+00:00"
+    },
+    "b12c7b15daa18055": {
+      "title": "Justin Sun Gave Away 5,000 Bitcoin — His Own Price Prediction Could Make That a $5B Mistake",
+      "seen_at": "2026-12-21T15:58:40.866379+00:00"
+    },
+    "339251766dec0dc5": {
+      "title": "European investigators to help Serbia establish cause of deadly explosion",
+      "seen_at": "2026-12-21T15:58:40.866379+00:00"
+    },
+    "fcafd157e228bb8e": {
+      "title": "Bitcoin's Grip on Crypto Market Loosens as Analysts Flag Altcoin Rotation Setup",
+      "seen_at": "2026-12-21T15:58:40.866379+00:00"
+    },
+    "08528c9e028e8b81": {
+      "title": "DOGE at $0.048: Price Movement and Turnover in Focus in CMC Data",
+      "seen_at": "2026-12-21T15:58:40.866379+00:00"
+    },
+    "3dab71cd59219e47": {
+      "title": "Aliens and Terminator actor Lance Henriksen dies at 86",
+      "seen_at": "2026-12-21T15:58:40.866379+00:00"
+    },
+    "464e43eb1cd4560e": {
+      "title": "Saylor says cracking Bitcoin keys takes 4 quadrillion years, opposes mandatory post-quantum upgrades",
+      "seen_at": "2026-12-21T15:58:40.866379+00:00"
+    },
+    "1118fa44f2c5f3ea": {
+      "title": "'Rich Dad Poor Dad' Author Kiyosaki Claims He Sold Bitcoin at the Top (of Course)",
+      "seen_at": "2026-12-21T15:58:40.866379+00:00"
+    },
+    "91ea53efb09c7396": {
+      "title": "Anthropic’s stock heads for worst day since IPO as Nasdaq-100 inclusion fails to provide a lift",
+      "seen_at": "2026-12-21T15:58:40.866379+00:00"
+    },
+    "3901b74952ac98a3": {
+      "title": "Strategy bought 1,500 BTC and spent nearly five times as much buying back STRC",
+      "seen_at": "2026-12-21T15:58:40.866379+00:00"
+    },
+    "7c31e1897d7ebcb5": {
+      "title": "Is it fair to ask a family member for a loan right before Christmas?",
+      "seen_at": "2026-12-21T15:58:40.866379+00:00"
+    },
+    "3b7c18f9e8acb378": {
+      "title": "Forget the dot-com bubble. The AI boom looks eerily like 1969 — and a 35% S&P 500 drop could be next.",
+      "seen_at": "2026-12-21T15:58:40.866379+00:00"
+    },
+    "08ec3f1e3081afa5": {
+      "title": "Buy-now-pay-later is a ‘slippery slope’ for teens learning to use money",
+      "seen_at": "2026-12-21T15:58:40.866379+00:00"
+    },
+    "c908e72466dc3435": {
+      "title": "The firm behind 2026’s viral AI doomsday report says oral health is a good bet for 2027. Here’s what it’s warning investors about.",
+      "seen_at": "2026-12-21T15:58:40.866379+00:00"
+    },
+    "8d46904d4489aee4": {
+      "title": "Shiba Inu Golden Cross Triggers False Hope for Bulls Amid Market Selloff",
+      "seen_at": "2026-12-21T15:58:40.866379+00:00"
+    },
+    "15370bfeae6dc7eb": {
+      "title": "Zilliqa has frozen its blockchain. Who can claim ZIL on Ethereum?",
+      "seen_at": "2026-12-21T15:58:40.866379+00:00"
+    },
+    "b898476e43959af5": {
+      "title": "Russia rejects links to Serbia blast as EU investigators launch probe",
+      "seen_at": "2026-12-21T15:58:40.866379+00:00"
+    },
+    "b8a4bfcd8f9d49d0": {
+      "title": "Tom Lee’s Bitmine Now Controls 5% of All Ethereum (ETH)",
+      "seen_at": "2026-12-21T15:58:40.866379+00:00"
+    },
+    "c573fae38a11a500": {
+      "title": "Tom Lee's Bitmine Hits 5% of Ethereum Supply With Latest ETH Purchase",
+      "seen_at": "2026-12-21T15:58:40.866379+00:00"
+    },
+    "c652df64c06567cd": {
+      "title": "BitMine Holds 5% of All Ethereum After Record 17-Month Buying Spree",
+      "seen_at": "2026-12-21T15:58:40.866379+00:00"
     }
   }
 }
