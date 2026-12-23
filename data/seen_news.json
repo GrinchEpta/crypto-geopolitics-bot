@@ -1,8 +1,248 @@
 {
-  "last_run": "2026-12-23T11:16:41.900582+00:00",
+  "last_run": "2026-12-23T18:06:08.390242+00:00",
   "daily_date": "2026-12-23",
-  "daily_count": 3,
+  "daily_count": 4,
   "items": {
+    "a039d5b8ccb8fd09": {
+      "title": "SpaceX says it found ‘extensive’ unauthorized drone use by Ukraine after Starlink speed limits",
+      "seen_at": "2026-12-23T18:06:08.390242+00:00"
+    },
+    "74eb99c7492af4b4": {
+      "title": "UAE investors donate stake in Trump-backed crypto venture as Democratic oversight looms",
+      "seen_at": "2026-12-23T18:06:08.390242+00:00"
+    },
+    "4e6be0abc3b39d7f": {
+      "title": "Trump set to sign farm bill into law, shoring up ag safety net and delaying SNAP cuts",
+      "seen_at": "2026-12-23T18:06:08.390242+00:00"
+    },
+    "02a6c53bc7ae315e": {
+      "title": "Bitcoin's four-year cycle faces a major test in 2027 as rate hikes, quantum concerns challenge institutional demand",
+      "seen_at": "2026-12-23T18:06:08.390242+00:00"
+    },
+    "98ff0977486f5c27": {
+      "title": "SEC Proposes Significant Changes to Recordkeeping Rules and Off-Channel Communications Enforcement",
+      "seen_at": "2026-12-23T18:06:08.390242+00:00"
+    },
+    "8e8acecb36788c2f": {
+      "title": "Bitcoin trades near $47K as US inflation fuels rate hike expectations",
+      "seen_at": "2026-12-23T18:06:08.390242+00:00"
+    },
+    "f88a5527f6d5a1d8": {
+      "title": "New Anthropic models impress Wall Street even as AI adoption, revenue growth slows",
+      "seen_at": "2026-12-23T18:06:08.390242+00:00"
+    },
+    "af4d2d3b23133401": {
+      "title": "Bitcoin’s Attention Vacuum",
+      "seen_at": "2026-12-23T18:06:08.390242+00:00"
+    },
+    "2d5906ed90825aef": {
+      "title": "Bitcoin’s Attention Vacuum",
+      "seen_at": "2026-12-23T18:06:08.390242+00:00"
+    },
+    "e1d2cfb39096a5d3": {
+      "title": "Coinbase Warns Fed Rate Hikes, Quantum Fears Could Weigh on Crypto in 2027",
+      "seen_at": "2026-12-23T18:06:08.390242+00:00"
+    },
+    "3c9e4831e76f8ba5": {
+      "title": "Morgan Stanley Says Quantum Risk Doesn’t Break Bitcoin",
+      "seen_at": "2026-12-23T18:06:08.390242+00:00"
+    },
+    "ae789c15889a3ee8": {
+      "title": "OCC weighs easing stablecoin rules ahead of GENIUS Act rollout",
+      "seen_at": "2026-12-23T18:06:08.390242+00:00"
+    },
+    "e7da8a5ee89702e0": {
+      "title": "BoursoBank gets MiCA clearance to route crypto orders",
+      "seen_at": "2026-12-23T18:06:08.390242+00:00"
+    },
+    "102e3efd881662cb": {
+      "title": "ASML plans lobbying push against U.S. AI chip bill that targeted Nvidia",
+      "seen_at": "2026-12-23T18:06:08.390242+00:00"
+    },
+    "1a7a3af6f1f7bd9a": {
+      "title": "UAE royal Sheikh Tahnoon pulls 49% stake from Trump’s crypto firm",
+      "seen_at": "2026-12-23T18:06:08.390242+00:00"
+    },
+    "e31b96dc85c7d946": {
+      "title": "Key inflation gauge hits three-year high as prices keep rising too fast",
+      "seen_at": "2026-12-23T18:06:08.390242+00:00"
+    },
+    "14964bc82f2f7e71": {
+      "title": "Crypto Regulation: How Political Uncertainty Creates Volatility and Risk",
+      "seen_at": "2026-12-23T18:06:08.390242+00:00"
+    },
+    "2506ea03c00fa9f2": {
+      "title": "Hezbollah supporters disrupt Beirut airport access as protests intensify",
+      "seen_at": "2026-12-23T18:06:08.390242+00:00"
+    },
+    "9498ada475d6057c": {
+      "title": "Finland says unmanned object shot down after crossing eastern border with Russia",
+      "seen_at": "2026-12-23T18:06:08.390242+00:00"
+    },
+    "b12f5906ea7696de": {
+      "title": "Navarro: Tariffs will be Trump’s ‘greatest legacy’",
+      "seen_at": "2026-12-23T18:06:08.390242+00:00"
+    },
+    "3435b2de4b6e644c": {
+      "title": "Bitcoin Price Surrenders Part of Tuesday’s Rally Past $48,000 After Hot November PCE Report",
+      "seen_at": "2026-12-23T18:06:08.390242+00:00"
+    },
+    "316d0834aae5fbb5": {
+      "title": "Investors who lost faith in the bull this year paid the price",
+      "seen_at": "2026-12-23T18:06:08.390242+00:00"
+    },
+    "47bfa067c6c851ca": {
+      "title": "UAE ‘Spy Sheikh’ gives up 49% Trump crypto stake weeks before Democrats gain power",
+      "seen_at": "2026-12-23T18:06:08.390242+00:00"
+    },
+    "d3930c64f2571a4a": {
+      "title": "Brazil Police Accuse Ex-Minister Guedes of Crimes Tied to Crypto",
+      "seen_at": "2026-12-23T18:06:08.390242+00:00"
+    },
+    "c95ea3c861d50b7d": {
+      "title": "Monthly US PCE inflation slows in November, but price pressures remain elevated",
+      "seen_at": "2026-12-23T18:06:08.390242+00:00"
+    },
+    "6e2baab290926308": {
+      "title": "Emirati-Backed Firm Pulls Trump Crypto Investment Amid Prospect of Probes",
+      "seen_at": "2026-12-23T18:06:08.390242+00:00"
+    },
+    "faa1aa9ba58b180c": {
+      "title": "Core PCE signals sticky inflation: Former CEA chair Jared Bernstein",
+      "seen_at": "2026-12-23T18:06:08.390242+00:00"
+    },
+    "fc90eefc9009dcd5": {
+      "title": "Video: The winners from Trump’s tariffs are big corporations - Institute on Taxation and Economic Policy",
+      "seen_at": "2026-12-23T18:06:08.390242+00:00"
+    },
+    "6b4851c6ce56c11d": {
+      "title": "Oklahoma bitcoin mines bypass safety inspections: Here’s what to know.",
+      "seen_at": "2026-12-23T18:06:08.390242+00:00"
+    },
+    "e5d2de3436dd16f0": {
+      "title": "Sticky US inflation keeps Fed on track for 2027 rate hikes",
+      "seen_at": "2026-12-23T18:06:08.390242+00:00"
+    },
+    "14462a1821888362": {
+      "title": "Toyota and Nissan reportedly in talks on engine cooperation",
+      "seen_at": "2026-12-23T18:06:08.390242+00:00"
+    },
+    "decd71fb31f8a53b": {
+      "title": "Before the bell: It's been a hot minute since Bitcoin was this high",
+      "seen_at": "2026-12-23T18:06:08.390242+00:00"
+    },
+    "cf0c95b50ee39154": {
+      "title": "Hollywood remembers 'extraordinary' Clint Eastwood after death aged 96",
+      "seen_at": "2026-12-23T18:06:08.390242+00:00"
+    },
+    "1d6317798c785298": {
+      "title": "Key Inflation Measure Hits Three-Year High",
+      "seen_at": "2026-12-23T18:06:08.390242+00:00"
+    },
+    "14a96467b7136b83": {
+      "title": "US Consumer Spending Picks Up, Core PCE Inflation Rises 0.2%",
+      "seen_at": "2026-12-23T18:06:08.390242+00:00"
+    },
+    "6be3febf11e6bc53": {
+      "title": "Bitcoin Has Plunged 47% in 2026. Here Are 3 Reasons It Can Rebound in 2027.",
+      "seen_at": "2026-12-23T18:06:08.390242+00:00"
+    },
+    "0523be867f6f0cb1": {
+      "title": "Fed's favored inflation gauge remained elevated in November",
+      "seen_at": "2026-12-23T18:06:08.390242+00:00"
+    },
+    "e765b7aa5c2a9805": {
+      "title": "Core inflation accelerated to a three-year high, Fed’s preferred measure shows",
+      "seen_at": "2026-12-23T18:06:08.390242+00:00"
+    },
+    "38631b3c51eade7e": {
+      "title": "The Alternative Sanctions Department with the Washington County State’s Attorney’s Office will be Closed on Monday, December 28, 2026",
+      "seen_at": "2026-12-23T18:06:08.390242+00:00"
+    },
+    "28a6cf31cad2352f": {
+      "title": "Wall Street, dollar higher after US inflation report as AI doubts linger",
+      "seen_at": "2026-12-23T18:06:08.390242+00:00"
+    },
+    "72c4570de16ab77b": {
+      "title": "Bitcoin’s weekly put premium eased while January protection stayed expensive",
+      "seen_at": "2026-12-23T18:06:08.390242+00:00"
+    },
+    "5544383ae2d31ede": {
+      "title": "Argentina approves tax breaks to attract AI data centre investment",
+      "seen_at": "2026-12-23T18:06:08.390242+00:00"
+    },
+    "d84e40d585737bd1": {
+      "title": "Why history gives the stock market a 74.1% chance of rising again in 2027",
+      "seen_at": "2026-12-23T18:06:08.390242+00:00"
+    },
+    "d07e56789f904c51": {
+      "title": "‘Jarring’ new forecast shows Social Security’s insolvency arriving even earlier in 2032, with deeper cuts",
+      "seen_at": "2026-12-23T18:06:08.390242+00:00"
+    },
+    "3a7eaa046c5c558c": {
+      "title": "Simply Reading News Can Get Your Crypto Wallet Drained on iPhone",
+      "seen_at": "2026-12-23T18:06:08.390242+00:00"
+    },
+    "21d0971207c762c5": {
+      "title": "Software engineers are having an identity crisis: ‘No one here is writing code anymore’",
+      "seen_at": "2026-12-23T18:06:08.390242+00:00"
+    },
+    "d1a212ff52663182": {
+      "title": "France offers Bitcoin holders lower tax penalties but wants their wallet histories",
+      "seen_at": "2026-12-23T18:06:08.390242+00:00"
+    },
+    "fc9b6aaf7cf345b5": {
+      "title": "Is NATO still fit for purpose? Military chief on a changing threat",
+      "seen_at": "2026-12-23T18:06:08.390242+00:00"
+    },
+    "d4ede921f048f27e": {
+      "title": "Rare-earth stocks surge as China weighs banning critical-mineral exports, threatening new U.S. trade war",
+      "seen_at": "2026-12-23T18:06:08.390242+00:00"
+    },
+    "5bf08d32063630fe": {
+      "title": "AI is hungry for energy and debt — and individual investors could help feed it in 2027",
+      "seen_at": "2026-12-23T18:06:08.390242+00:00"
+    },
+    "01ed99d889ca3e87": {
+      "title": "China Moves to Extend Bitcoin Mining Ban Across Hardware Supply Chain",
+      "seen_at": "2026-12-23T18:06:08.390242+00:00"
+    },
+    "dbac6274d5106008": {
+      "title": "People in Lebanon adapt to protests and road closures",
+      "seen_at": "2026-12-23T18:06:08.390242+00:00"
+    },
+    "cca71e22bbbd800e": {
+      "title": "The AI investment boom drove the economy in 2026. Is it running out of steam?",
+      "seen_at": "2026-12-23T18:06:08.390242+00:00"
+    },
+    "6b240eb626ab3e82": {
+      "title": "Settler raids and demolitions mount as Israel pushes ‘Greater Jerusalem’",
+      "seen_at": "2026-12-23T18:06:08.390242+00:00"
+    },
+    "33ec31cc55d5ab2d": {
+      "title": "‘Should I retire to become a babysitting grandma?’ was our most popular retirement question this year",
+      "seen_at": "2026-12-23T18:06:08.390242+00:00"
+    },
+    "eb8f489f23cb4035": {
+      "title": "Spain withdraws from Eurovision over Gaza for second consecutive year",
+      "seen_at": "2026-12-23T18:06:08.390242+00:00"
+    },
+    "9510fd2f93ba380d": {
+      "title": "Home buyers may be stuck with 7% mortgage rates next year. Blame the AI borrowing spree.",
+      "seen_at": "2026-12-23T18:06:08.390242+00:00"
+    },
+    "1b8983c5447236ff": {
+      "title": "Kenya officially Ebola-free after 42 days with no new case: Health Ministry",
+      "seen_at": "2026-12-23T18:06:08.390242+00:00"
+    },
+    "b9fc278e6d49bb5d": {
+      "title": "Ten wallets held 97.2% of Solana’s tokenized Treasuries as the market nearly tripled",
+      "seen_at": "2026-12-23T18:06:08.390242+00:00"
+    },
+    "e7df44b446b86868": {
+      "title": "Final US Inflation Report of 2026 Doesn’t Look Good For Bitcoin and Stocks",
+      "seen_at": "2026-12-23T18:06:08.390242+00:00"
+    },
     "87e1ff36cf5dff40": {
       "title": "US Crypto Tax Withholding Rules: 24% Rate in 2027",
       "seen_at": "2026-12-23T11:16:41.900582+00:00"
@@ -5762,246 +6002,6 @@
     "9e56c4c3b1c42527": {
       "title": "US to end temporary legal status for Sudan despite humanitarian disaster",
       "seen_at": "2026-12-16T23:52:23.444139+00:00"
-    },
-    "b4e29a8483693065": {
-      "title": "Rubbish fills Beirut streets amid Hezbollah protesters’ blockade",
-      "seen_at": "2026-12-16T23:52:23.444139+00:00"
-    },
-    "7987ae5f3a3e8ca3": {
-      "title": "BlackRock and Fidelity wipe out nearly all of Bitcoin ETFs’ $809 million rebound",
-      "seen_at": "2026-12-16T23:52:23.444139+00:00"
-    },
-    "85e5f1d4b0666be7": {
-      "title": "From Reading Lips to Guessing PINs: GPT-6.3 Astra Is Getting Creepy",
-      "seen_at": "2026-12-16T23:52:23.444139+00:00"
-    },
-    "117c064054059737": {
-      "title": "Micron’s earnings report is expected to show major growth — but Wall Street is jittery",
-      "seen_at": "2026-12-16T23:52:23.444139+00:00"
-    },
-    "4322f2f4d09d5cbc": {
-      "title": "Google agrees to $1bn settlement over AI use in schools",
-      "seen_at": "2026-12-16T23:52:23.444139+00:00"
-    },
-    "47b9bf2ae870a3de": {
-      "title": "For the first time since 1941, the S&P 500 is on pace to book losses in each of the final four months of a year",
-      "seen_at": "2026-12-16T23:52:23.444139+00:00"
-    },
-    "f76da954e0b0494f": {
-      "title": "These hardware stocks look like the safest bets in an ‘AI doomsday’ scenario, analyst says",
-      "seen_at": "2026-12-16T23:52:23.444139+00:00"
-    },
-    "26b8de9f4d695916": {
-      "title": "An AI robot controller went from 97% success to 18% when researchers put obstacles in its way",
-      "seen_at": "2026-12-16T23:52:23.444139+00:00"
-    },
-    "287691171306ff87": {
-      "title": "Bitcoin and Nvidia Post Historic Readings, With One Precedent Investors Remember",
-      "seen_at": "2026-12-16T23:52:23.444139+00:00"
-    },
-    "ee5cd3c87fb33729": {
-      "title": "Pentagon approves first conscientious objector discharge of the Iran war",
-      "seen_at": "2026-12-16T23:52:23.444139+00:00"
-    },
-    "3f90d4c203cb940c": {
-      "title": "US Supreme Court to review DOJ push to shield Trump from defamation verdict",
-      "seen_at": "2026-12-16T23:52:23.444139+00:00"
-    },
-    "222ff2e2ee43dcbf": {
-      "title": "Florida couple charged after pet raccoon kills baby at nursery",
-      "seen_at": "2026-12-16T17:52:25.736266+00:00"
-    },
-    "486b8d9a3ab62375": {
-      "title": "Cuba says it is releasing more than 700 prisoners ahead of Christmas",
-      "seen_at": "2026-12-16T17:52:25.736266+00:00"
-    },
-    "c811c5439dc8f1df": {
-      "title": "The AI honeymoon is over. How to invest in tech for 2027",
-      "seen_at": "2026-12-16T17:52:25.736266+00:00"
-    },
-    "7fdb0ea7764c217a": {
-      "title": "Banks’ record losing streak plunges sector into bear market. Two major worries plague the industry",
-      "seen_at": "2026-12-16T17:52:25.736266+00:00"
-    },
-    "d7001dcabb4c083a": {
-      "title": "Bitcoin Could Crash to $10,000 Before $1M, Analyst Warns",
-      "seen_at": "2026-12-16T17:52:25.736266+00:00"
-    },
-    "f84e85a74b183b04": {
-      "title": "Jeffries releases AI 'bill of rights,' laying out Democrats' plan to regulate the technology",
-      "seen_at": "2026-12-16T17:52:25.736266+00:00"
-    },
-    "2177dfe8918a71c4": {
-      "title": "FTSE 100 falls 1% ahead of BoE rate decision",
-      "seen_at": "2026-12-16T17:52:25.736266+00:00"
-    },
-    "abe99e191a53ff3c": {
-      "title": "Bitcoin Price Slides Toward $42K as $485 Million in Crypto Bets Wiped Out",
-      "seen_at": "2026-12-16T17:52:25.736266+00:00"
-    },
-    "a07d6f798bbb57c6": {
-      "title": "Supreme Court to hear appeal of $83M verdict against Trump in E. Jean Carroll case",
-      "seen_at": "2026-12-16T17:52:25.736266+00:00"
-    },
-    "16129dec39b193f1": {
-      "title": "Buy these underperforming dogs for a new year ‘bounce trade,’ says Wolfe Research",
-      "seen_at": "2026-12-16T17:52:25.736266+00:00"
-    },
-    "60d6748b99177ba5": {
-      "title": "The Fed's \"family fight,\" in two speeches",
-      "seen_at": "2026-12-16T17:52:25.736266+00:00"
-    },
-    "f8ab43e4256b55d8": {
-      "title": "United Airlines taps former American exec Raja to run lucrative loyalty program",
-      "seen_at": "2026-12-16T17:52:25.736266+00:00"
-    },
-    "1d4d5aa6eca473e1": {
-      "title": "No boom, no bust: GM, Ford lose U.S. share as Cox forecasts slow sales growth in 2027",
-      "seen_at": "2026-12-16T17:52:25.736266+00:00"
-    },
-    "988d015c66926f8b": {
-      "title": "US PCE nowcast – Broad inflation pressures strengthen case for January rate hike",
-      "seen_at": "2026-12-16T17:52:25.736266+00:00"
-    },
-    "5d6958c43d03c0f2": {
-      "title": "$200 million worth of Nvidia chips found in stolen tractor-trailers in California",
-      "seen_at": "2026-12-16T17:52:25.736266+00:00"
-    },
-    "86699090834bdf0c": {
-      "title": "Options Action: Crypto carnage continues",
-      "seen_at": "2026-12-16T17:52:25.736266+00:00"
-    },
-    "42ad29f87e19e7e7": {
-      "title": "Coinbase’s $11B Tokenized Stock Bet Lands Its Biggest Test Yet: BlackRock ETFs",
-      "seen_at": "2026-12-16T17:52:25.736266+00:00"
-    },
-    "26c198d2b25344c0": {
-      "title": "Two UN peacekeepers killed by Israeli artillery fire in southern Syria, Guterres says",
-      "seen_at": "2026-12-16T17:52:25.736266+00:00"
-    },
-    "42363256f258dfef": {
-      "title": "Stablecoin Supply Lowest Level Since 2025",
-      "seen_at": "2026-12-16T17:52:25.736266+00:00"
-    },
-    "4ecfba14367a8648": {
-      "title": "OPEC Chief Rejects Widespread Forecasts for Global Oil Surplus",
-      "seen_at": "2026-12-16T17:52:25.736266+00:00"
-    },
-    "a560ceb6ac63c25d": {
-      "title": "Apple announces $8.5 billion deal with Micron for memory",
-      "seen_at": "2026-12-16T17:52:25.736266+00:00"
-    },
-    "ca7726610a5de8a0": {
-      "title": "Fed rate hikes may not quickly bring down inflation — and could damage the economy instead",
-      "seen_at": "2026-12-16T17:52:25.736266+00:00"
-    },
-    "c2b4a23540776c43": {
-      "title": "Google launches its most powerful cyber AI model as rival labs weigh hacking risks",
-      "seen_at": "2026-12-16T17:52:25.736266+00:00"
-    },
-    "0f6c50873a3fb3b7": {
-      "title": "Gold Steadies as Traders Weigh Lower Oil and Sticky US Inflation",
-      "seen_at": "2026-12-16T17:52:25.736266+00:00"
-    },
-    "0de0450adcfe7513": {
-      "title": "Bitcoin sinks below $43K as investors pull $780M from ETFs",
-      "seen_at": "2026-12-16T17:52:25.736266+00:00"
-    },
-    "5b5a5588474b5687": {
-      "title": "Can the government, and billions of dollars, make flying safer and more efficient?",
-      "seen_at": "2026-12-16T17:52:25.736266+00:00"
-    },
-    "672d20fb2780e612": {
-      "title": "Cryptocurrencies: Bitcoin Remains Below $50K",
-      "seen_at": "2026-12-16T17:52:25.736266+00:00"
-    },
-    "d875f9248f9b295d": {
-      "title": "Bitcoin Keeps Sliding as Extreme Fear Grips Crypto Market",
-      "seen_at": "2026-12-16T17:52:25.736266+00:00"
-    },
-    "ea9a473e8155ace2": {
-      "title": "Walmart sued over tariffs: Will customers get refunds?",
-      "seen_at": "2026-12-16T17:52:25.736266+00:00"
-    },
-    "ec597e90db253877": {
-      "title": "Initia hit with $3.5 million exploit in third attack in less than two months",
-      "seen_at": "2026-12-16T17:52:25.736266+00:00"
-    },
-    "f541fabf7aa72a00": {
-      "title": "Farm Debt at Agricultural Banks Continues to Build",
-      "seen_at": "2026-12-16T17:52:25.736266+00:00"
-    },
-    "e0957951fa1871f0": {
-      "title": "Universal is bringing a Sphere venue to its Orlando Epic Universe park",
-      "seen_at": "2026-12-16T17:52:25.736266+00:00"
-    },
-    "96e6a95e594d2b8a": {
-      "title": "Israel PM condemns 'racist' attacks on Arabs at anti-government protest",
-      "seen_at": "2026-12-16T17:52:25.736266+00:00"
-    },
-    "41fc9509f8b9fc59": {
-      "title": "Muoneke Named AVCA First Team All-American - University of Georgia Athletics",
-      "seen_at": "2026-12-16T17:52:25.736266+00:00"
-    },
-    "366472157f049030": {
-      "title": "2026 market review: AI boom and bust, bitcoin's collapse and the dollar's resurgence",
-      "seen_at": "2026-12-16T17:52:25.736266+00:00"
-    },
-    "35ae566293cbb597": {
-      "title": "Crypto Long & Short: Pre-IPO perpetuals called Anthropic’s open within 0.2%",
-      "seen_at": "2026-12-16T17:52:25.736266+00:00"
-    },
-    "a22690b1e1fb83b0": {
-      "title": "Samsung ups Texas investment to $133 billion, will build three more chip fabs",
-      "seen_at": "2026-12-16T17:52:25.736266+00:00"
-    },
-    "22d25604c4f9b8c2": {
-      "title": "Trump Corruption and Climate Inflation",
-      "seen_at": "2026-12-16T17:52:25.736266+00:00"
-    },
-    "bf013ca1cb8fd497": {
-      "title": "Coinbase Adds 11 BlackRock ETFs to Its Tokenized Stock Offering",
-      "seen_at": "2026-12-16T17:52:25.736266+00:00"
-    },
-    "ea3073310ad939a8": {
-      "title": "Ex-Goldman Sachs banker jailed for 10 years in US for bribing Ghanaian officials",
-      "seen_at": "2026-12-16T17:52:25.736266+00:00"
-    },
-    "69682d99c0776d76": {
-      "title": "Post- Jarkesy , SEC Continues to Flex Administrative Enforcement Power",
-      "seen_at": "2026-12-16T17:52:25.736266+00:00"
-    },
-    "f5789f3a561daf95": {
-      "title": "The Binance Hack Tests U.S.-South Korea Crypto Coordination",
-      "seen_at": "2026-12-16T17:52:25.736266+00:00"
-    },
-    "d2c80112d691fbcc": {
-      "title": "Homebuilders warn frozen housing market could impact 2027 economy, as sentiment drops to 15-year low",
-      "seen_at": "2026-12-16T17:52:25.736266+00:00"
-    },
-    "33ed1027b3b923f5": {
-      "title": "Bitcoin stalls below $44,000 as ETF outflows raise doubts over sustained demand",
-      "seen_at": "2026-12-16T17:52:25.736266+00:00"
-    },
-    "86dc83f3b50100c2": {
-      "title": "Coinbase Hops on the Trading Card Trend",
-      "seen_at": "2026-12-16T17:52:25.736266+00:00"
-    },
-    "1a56bd1a46dbc1df": {
-      "title": "Software stocks could stage a comeback next year — and these 6 were just named top picks",
-      "seen_at": "2026-12-16T17:52:25.736266+00:00"
-    },
-    "afb5621f679eb2a6": {
-      "title": "Why a new shortcut still leaves Bitcoin private keys out of reach",
-      "seen_at": "2026-12-16T17:52:25.736266+00:00"
-    },
-    "cb052031f3d2a199": {
-      "title": "Nvidia’s stock edges higher, but the company’s challenges are mounting",
-      "seen_at": "2026-12-16T17:52:25.736266+00:00"
-    },
-    "3aebd84f7f76a859": {
-      "title": "Nvidia’s Jensen Huang Admits to More Affairs as Legal Troubles Mount",
-      "seen_at": "2026-12-16T17:52:25.736266+00:00"
     }
   }
 }
